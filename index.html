@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小島瑞貴のホームページ</title>
+<meta name="description" content="小島瑞貴（Mizuki Kojima）の個人ホームページ。自己紹介、国際会議論文、受賞、インターンシップ、発表・登壇・記事、課外活動、学歴、資格。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap">
+<style>
+/* 色の役割: 青=押せるもの、紺=見出しと要点、白=読む場所。空の色は空の絵だけに使う */
+:root{color-scheme:light;--ink:#2b3f55;--deep:#0b2545;--mute:#4f647a;--link:#0062c4;--line:#dce5ed;--gut:clamp(20px,5vw,64px);--edge:max(var(--gut),calc(50% - 560px));--hero:clamp(450px,60vh,640px);--s:1}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;background:#4fb0f3}
+body{position:relative;margin:0;overflow-x:clip;color:var(--ink);font:16px/1.75 "LINE Seed JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Noto Sans JP",sans-serif;letter-spacing:.02em;line-break:strict;overflow-wrap:anywhere;text-autospace:normal}
+p,ul{margin:0;padding:0}
+b,h2{color:var(--deep);font-weight:700}
+a{color:var(--link);text-decoration:underline 1px rgb(0 98 196/.35);text-underline-offset:.3em}
+a b{color:inherit}
+a:hover{text-decoration:underline 2px currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:4px}
+
+/* 名前は空の上に置く */
+header{height:var(--hero);padding:calc(var(--hero)*.27) var(--edge) 0}
+h1{margin:0;color:#fff;font-size:clamp(56px,10vw,112px);font-weight:800;line-height:1.1;letter-spacing:.04em;text-shadow:0 2px 20px rgb(5 60 140/.3)}
+h1 span{display:block;width:fit-content;margin:.55em 0 0 .12em;font-size:clamp(19px,2.1vw,25px);font-weight:700;line-height:1.3;letter-spacing:.05em}
+
+/* 本文は雲の上。章のまとまりごとに雲が切れて空が見える。雲の絵は本文の白の裏へ9px差し込み、境目を見せない */
+section{position:relative;padding:52px var(--edge);background:#fff}
+h2{margin:0;font-size:26px;font-weight:800;line-height:1.45;font-feature-settings:"palt";letter-spacing:.03em;word-break:auto-phrase}
+#papers,#internships,#activities{margin-top:calc(400px*var(--s));padding-top:36px}
+#awards,#talks,#education,#licenses{margin-top:-1px} /* 章の境目に空が細く透けるのを防ぐ */
+#about::before,#papers::before,#internships::before,#activities::before,#about::after,#awards::after,#talks::after,#licenses::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none;background:var(--top) 0 100%/calc(1800px*var(--s)) auto repeat-x}
+#about::before,#papers::before,#internships::before,#activities::before{bottom:calc(100% - 9px);height:calc(250px*var(--s))}
+#about::after,#awards::after,#talks::after,#licenses::after{top:calc(100% - 9px);height:calc(120px*var(--s));background-image:var(--low);background-position:0 0}
+#papers::before,#awards::after{background-position-x:calc(-640px*var(--s))}
+#internships::before,#talks::after{background-position-x:calc(-1180px*var(--s))}
+#activities::before,#licenses::after{background-position-x:calc(-300px*var(--s))}
+
+#about{padding-top:20px}
+.profile img{position:relative;z-index:1;display:block;width:min(300px,100%);height:auto;aspect-ratio:1;object-fit:cover;border:8px solid #fff;border-radius:42%;box-shadow:0 14px 34px rgb(8 50 110/.24)}
+.contact{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:32px;list-style:none}
+.contact a{display:flex;align-items:center;gap:12px;line-height:1.5;text-decoration:none}
+.contact svg{flex:none;overflow:visible;width:48px;height:48px;padding:13px;border-radius:50%;background:var(--link);fill:#fff}
+.contact b{display:block;color:var(--deep);font-size:15px}
+.contact p{font-size:15px;letter-spacing:0;font-variant-ligatures:none}
+.contact a:hover svg{background:var(--deep)}
+.contact a:hover p{text-decoration:underline 2px;text-underline-offset:.3em}
+
+/* 1件分: 上にロゴ、下に文章 */
+h2+*{margin-top:24px}
+.row:not(.profile){display:grid;grid-row:span 2;grid-template-rows:auto auto;grid-template-rows:subgrid;row-gap:16px;align-content:start}
+.row+.row{margin-top:44px}
+.row p,.talks p{word-break:auto-phrase;text-wrap:pretty}
+.row p{font-size:15px;line-height:1.7;color:var(--mute)}
+.row p:first-child,.talks p:first-child{margin-bottom:4px;color:var(--deep);font-size:17px;line-height:1.55}
+.row.profile div p{margin:0;color:var(--ink);font-size:17px;line-height:1.8;word-break:normal;text-wrap:wrap}
+.row p:nth-child(2){color:var(--ink)}
+#internships p:nth-child(2){word-break:keep-all;text-wrap:balance}
+
+/* ロゴ: 台紙は付けない。画像の余白(--x --y)を除き、見た目の大きさ(--z)をそろえる */
+.logo{--u:calc(1px*var(--z)*var(--k,1));align-self:end;justify-self:start;display:block;width:calc(600*var(--u));max-width:none;height:auto;margin:calc(var(--y)*-1*var(--u)) calc((var(--x) + var(--w) - 600)*var(--u)) calc((var(--y) + var(--h) - 300)*var(--u)) calc(var(--x)*-1*var(--u));pointer-events:none}
+[src*="science-tokyo"]{--z:.331;--x:137;--y:72;--w:326;--h:155}
+[src*="ssii"]{--z:.348;--x:201;--y:57;--w:198;--h:186}
+[src*="toshiba"]{--z:.394;--x:98;--y:117;--w:403;--h:65}
+[src*="denso"]{--z:.36;--x:132;--y:86;--w:336;--h:127}
+[src*="kddi-research"]{--z:.297;--x:138;--y:72;--w:324;--h:155}
+[src*="oxford"]{--z:.348;--x:83;--y:87;--w:433;--h:126}
+[src*="lens"]{--z:.331;--x:207;--y:57;--w:186;--h:186}
+[src*="kantocv"]{--z:.354;--x:158;--y:61;--w:283;--h:178}
+[src*="gakujutsu-bar-q"]{--z:.368;--x:227;--y:49;--w:146;--h:201}
+[src*="toin"]{--z:.318;--x:86;--y:88;--w:427;--h:123}
+[src*="tetsuryokukai"]{--z:.319;--x:132;--y:94;--w:336;--h:111}
+[src*="titech"]{--z:.382;--x:81;--y:103;--w:438;--h:93}
+
+/* 論文: 図を大きく */
+.row.paper{row-gap:20px}
+.figure{position:relative;aspect-ratio:3/2;border:1px solid var(--line);border-radius:14px}
+.figure img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;mix-blend-mode:multiply}
+.row.paper p:first-child{font-size:20px;line-height:1.45;letter-spacing:0;text-wrap:balance}
+.row.paper p:nth-child(2){color:var(--mute)}
+.paper p:nth-child(2) b{white-space:nowrap}
+.row.paper p:last-child{margin-top:8px;color:var(--deep);font-size:18px;font-weight:800}
+
+/* 受賞: 成績を大きく */
+#awards .row p:last-child{margin-top:8px;color:var(--deep);font-size:24px;font-weight:800;line-height:1.4;font-feature-settings:"palt"}
+
+/* 発表: 日付・題名・場所を横に読める一覧 */
+.talks{list-style:none}
+.talks li{padding:14px 0;border-top:1px solid var(--line)}
+.talks li:first-child{padding-top:0;border:0}
+.talks time{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.talks p{color:var(--mute);font-size:15px;line-height:1.6}
+.talks p:first-child{margin:0;font-size:16px}
+
+/* 学歴: 上から下へ時系列 */
+#education .row{grid-row:auto;grid-template:auto/150px minmax(0,1fr);column-gap:28px;align-items:center;margin-top:0;padding:18px 0;border-top:1px solid var(--line)}
+#education .row .logo{align-self:center}
+#education h2+.row{margin-top:24px;padding-top:0;border:0}
+#licenses p{font-size:17px;color:var(--deep)}
+
+/* 空・雲・鳥。クリックや文字選択の対象にならない */
+.sky,.scene{z-index:-2;top:0;left:0;width:100%;overflow:hidden;pointer-events:none}
+.sky{position:fixed;height:100vh;height:100lvh;background:linear-gradient(#0a56bd,#1a7fe0 34%,#5ab6f5 68%,#c5e9fd) 0 0/100% max(100%,760px)}
+.scene{position:absolute;z-index:-1;height:calc(var(--hero) + 30px)}
+.sky svg,.scene svg{position:absolute;overflow:visible}
+.tower{right:-5vw;top:calc(var(--hero)*.17);width:clamp(640px,62vw,1160px)}
+.end{position:relative;overflow:hidden;height:calc(620px*var(--s))}
+.sea{position:absolute;left:0;right:0;bottom:-9px;height:calc(250px*var(--s));background:var(--top) calc(-900px*var(--s)) 100%/calc(1800px*var(--s)) auto repeat-x}
+.drift{left:0;animation:drift linear infinite}
+.fly{position:absolute;top:0;left:0;width:0;height:0;animation:linear infinite}
+.sky .high{opacity:0;transition:opacity .8s}
+.past .sky .high{opacity:1}
+.up,.down{transform-origin:0 80px;animation:up ease-in-out infinite}
+.down{animation-name:down}
+@keyframes drift{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 10%))}}
+@keyframes up{0%,46%,58%,70%,82%,100%{transform:none}52%,64%,76%{transform:scaleY(.3) skewX(14deg)}}
+@keyframes down{0%,46%,58%,70%,82%,100%{transform:none}52%,64%,76%{transform:scaleY(.3) skewX(-14deg)}}
+@media(prefers-reduced-motion:reduce){.drift,.fly,.up,.down{animation-play-state:paused}}
+
+/* 日本語と英語の切り替え。後ろを鳥が通っても読めるように、空と同じ青で塗る */
+#lang{position:absolute;z-index:1;top:20px;right:var(--edge);display:flex;padding:2px;border-radius:22px;background:#fff}
+#lang button{height:40px;margin:0;padding:0 16px;border:0;border-radius:20px 0 0 20px;background:#0b57bd;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#lang button+button{border-radius:0 20px 20px 0}
+#lang [aria-pressed=false]:hover{text-decoration:underline 2px;text-underline-offset:.3em}
+#lang [aria-pressed=true]{background:none;color:#0b57bd;cursor:default}
+[lang=en] h2{letter-spacing:0}
+#lang button:focus-visible{outline-color:currentColor;outline-offset:-6px;border-radius:20px}
+
+@media(min-width:640px){
+#papers,#awards,#internships,#activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+h2{grid-column:1/-1}
+.row:nth-of-type(2){margin-top:24px}
+.profile img{float:right;width:260px;margin:-160px 0 20px 40px}
+.contact{clear:both}
+.talks li{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline}
+}
+@media(min-width:960px){
+section{padding-block:60px}
+#papers,#awards,#internships,#talks,#activities,#education,#licenses{display:grid;grid-template-columns:232px repeat(2,minmax(0,1fr));column-gap:44px}
+h2{position:sticky;top:40px;grid-column:1;grid-row:1/span 99;align-self:start}
+h2+*,#education h2+.row,.row:nth-of-type(2){margin-top:0}
+.row:nth-of-type(odd){grid-column:2}
+.row:nth-of-type(even){grid-column:3}
+.talks,#licenses p,#education .row{grid-column:2/-1}
+.profile{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 72px}
+.profile img{grid-column:2;width:300px;margin:-190px 0 0}
+.profile div{grid-area:1/1}
+#education .row{grid-template-columns:172px minmax(0,1fr)}
+}
+@media(min-width:1100px){
+.talks li>div{display:grid;grid-template-columns:minmax(0,1fr) 224px;column-gap:32px;align-items:baseline}
+}
+@media(max-width:959px){:root{--s:.8}}
+@media(max-width:639px){
+:root{--s:.58;--hero:clamp(380px,50vh,460px)}
+section{padding-block:34px}
+header{padding-top:92px}
+.profile img{width:168px;margin:-138px 0 18px auto;border-width:6px}
+.tower{right:-250px;top:calc(var(--hero)*.52);width:560px}
+.talks time{font-size:14px}
+#education .row{grid-template-columns:118px minmax(0,1fr);column-gap:18px}
+#education .logo{--k:.7}
+#lang{top:14px}
+}
+@media print{.sky,.scene,#lang{display:none}h1{color:var(--deep);text-shadow:none}section::before,section::after{display:none}}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="scene" aria-hidden="true"></div>
+
+<header>
+<h1>小島瑞貴 <span lang="en">Mizuki Kojima</span></h1>
+</header>
+
+<main>
+
+<section id="about" aria-label="自己紹介">
+<div class="row profile">
+<img src="img/profile.webp" alt="小島瑞貴の写真" width="360" height="329">
+<div>
+<p>初めまして！私の名前は，小島瑞貴です！東京科学大学の博士課程の学生をしています．研究対象は，人工知能，特にコンピュータビジョンと呼ばれる領域です．私の研究の最終的な目標は，世界と人間の相互作用を解釈して理解することです．具体的には，世界モデルや，それに対する言語での接地などに興味があります．また，人間の相互作用も興味あります．コンピュータービジョン分野の若手研究者の会である視覚若手の会LENSを設立し，代表をしています．</p>
+</div>
+</div>
+<!-- アイコン: Bootstrap Icons (MIT License) -->
+<ul class="contact" aria-label="連絡先">
+<li><a id="mail" href="mailto:kojimaofficial88@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><div><b>メール</b><p aria-live="polite">kojimaofficial88@gmail.com</p></div></a></li>
+<li><a href="https://x.com/mmkkey_"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg><div><b>X</b><p>@mmkkey_</p></div></a></li>
+<li><a href="https://www.instagram.com/mickey_0226/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg><div><b>Instagram</b><p>@mickey_0226</p></div></a></li>
+</ul>
+</section>
+
+<section id="papers">
+<h2>国際会議論文</h2>
+<div class="row paper">
+<div class="figure"><img src="img/paper-few-shot.webp" alt="論文の概要図。入力画像どうしの幾何的一貫性と、CLIPを使った入力画像と描画画像の意味的一貫性を示す" width="957" height="689"></div>
+<div lang="en">
+<p><b>Few-Shot View Synthesis Based on Geometric and Semantic Consistency</b></p>
+<p><b>Mizuki Kojima</b>, Rei Kawakami, Masatoshi Okutomi</p>
+<p>ICPR2024</p>
+</div>
+</div>
+<div class="row paper">
+<div class="figure"><img src="img/paper-one-step.webp" alt="論文の概要図。上段はK回のノイズ除去、下段は提案手法の1回のノイズ除去で、どちらも元画像との二乗誤差を取る" width="1046" height="670"></div>
+<div lang="en">
+<p><b>Diffusion Models are Secretly One-step Anomaly Detectors</b></p>
+<p>Shunsuke Sakai, Shumpei Takezaki, Chunzhi Gu, Xiangteng He, <b>Mizuki Kojima</b>, Wenmin Li, Hirokatsu Kataoka, Chao Zhang, Leonid Sigal, Tatsuhito Hasegawa</p>
+<p>ICLR2027</p>
+</div>
+</div>
+</section>
+
+<section id="awards">
+<h2>受賞</h2>
+<div class="row">
+<img class="logo" src="img/science-tokyo.webp" alt="東京科学大学のロゴ" width="600" height="300">
+<div>
+<p><b>優秀修士論文発表賞</b></p>
+<p>東京科学大学 工学院 システム制御系</p>
+<p>上位3％, 2026</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/ssii.webp" alt="SSIIのロゴ" width="600" height="300">
+<div>
+<p><b>優秀学術賞</b></p>
+<p>第31回画像センシングシンポジウム（SSII2025）</p>
+<p>上位2.7%, 2025</p>
+</div>
+</div>
+</section>
+
+<section id="internships">
+<h2>インターンシップ</h2>
+<div class="row">
+<img class="logo" src="img/toshiba.webp" alt="東芝のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.global.toshiba/jp/top.html"><b>株式会社 東芝</b></a></p>
+<p>2024年 研究インターン（2週間）</p>
+<p>3DGSの実用性に関する研究開発</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/denso.webp" alt="デンソーのロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.denso.com/jp/ja/"><b>株式会社 デンソー</b></a></p>
+<p>2024年 研究インターン (3か月@ピッツバーグ)</p>
+<p>放射輝度場表現の自動運転応用に関する研究開発</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/kddi-research.webp" alt="KDDI総合研究所のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.kddi-research.jp/"><b>株式会社 KDDI総合研究所</b></a></p>
+<p>2026年 研究インターン (2週間)</p>
+<p>三次元基盤モデルと映像生成モデルの実用に関する研究開発</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/oxford.webp" alt="オックスフォード大学のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.robots.ox.ac.uk/~vgg/"><b>オックスフォード大学 VGG研究室</b></a></p>
+<p>2026年 研究滞在 (4か月)</p>
+</div>
+</div>
+</section>
+
+<section id="talks">
+<h2>発表・登壇・記事</h2>
+<ul class="talks">
+<li><time datetime="2026-02">2026年2月</time><div><p><a href="https://peatix.com/event/4864374"><b>さわって、動かす、人工知能</b></a></p><p>学術バーQ</p></div></li>
+<li><time datetime="2026-04">2026年4月</time><div lang="en"><p><b>Input Design to Enhance Neural Network Performance Without Pre-trained Models</b></p><p>ASPIRE Computer Vision Workshop at Oxford VGG</p></div></li>
+<li><time datetime="2026-04">2026年4月</time><div lang="en"><p><b>Rethinking Positional Embeddings in NeRF: Generalization, Anti-Aliasing, and Beyond</b></p><p>ASPIRE Computer Vision Workshop at Tokyo</p></div></li>
+<li><time datetime="2026-05">2026年5月</time><div><p><a href="https://speakerdeck.com/mickey_0226/transformernotui-lun-woxian-xing-shi-jian-nisitejie-wojing-kasemasiyou"><b>Transformerの推論を線形時間にして皆を驚かせましょう</b></a></p><p>speakerdeck</p></div></li>
+<li><time datetime="2026-06">2026年6月</time><div><p><a href="https://speakerdeck.com/mickey_0226/dong-hua-sheng-cheng-tosan-ci-yuan-sheng-cheng-worong-he-sitezui-qiang-nosheng-cheng-moderuwozuo-rou"><b>動画生成と三次元生成を融合して最強の生成モデルを作ろう</b></a></p><p>speakerdeck</p></div></li>
+<li><time datetime="2026-06">2026年6月</time><div><p><a href="https://note.com/q_gakujutsu/n/ncab13e038f98"><b>AI研究最前線</b></a></p><p>学術バーQ</p></div></li>
+<li><time datetime="2026-06">2026年6月</time><div><p><b>三次元領域の現在と展望</b></p><p>Zozo Research 技術共有会</p></div></li>
+<li><time datetime="2026-06">2026年6月</time><div><p><a href="https://speakerdeck.com/mickey_0226/xue-shu-baqtutedonnatokoro"><b>学術バーQってどんなところ？？</b></a></p><p>speakerdeck</p></div></li>
+<li><time datetime="2026-06">2026年6月</time><div lang="en"><p><a href="https://cdn.limitlab.xyz/cvpr2026/r/cvpr2026-conference-report_latest-en.pdf"><b>CVPR 2026 Report</b></a></p><p>LIMIT.LAB</p></div></li>
+<li><time datetime="2026-07">2026年7月</time><div><p><a href="https://note.com/q_gakujutsu/n/nbf3ad2a4a6db"><b>異分野交流のハードルを下げるBAR</b></a></p><p>学術バーQ</p></div></li>
+<li><time datetime="2026-08">2026年8月</time><div><p><a href="https://speakerdeck.com/mickey_0226/gazou-seisei-moderu-ha-1-tsu-no-sonshitsu-kansuu-fid-o-ireru-dakede-seinou-ga-gekihen-sururashii"><b>画像生成モデルは1つの損失関数（FID）を入れるだけで性能が激変するらしい</b></a></p><p>speakerdeck</p></div></li>
+<li><time datetime="2026-09">2026年9月</time><div><p><a href="https://speakerdeck.com/mickey_0226/shikaku-wakate-no-kai-lens-tte-nani"><b>視覚若手の会LENSって何？？</b></a></p><p>speakerdeck</p></div></li>
+<li><time datetime="2026-10">2026年10月</time><div><p><a href="https://peatix.com/event/5222610"><b>人間とAIは、どのように世界を『見ている』のか</b></a></p><p>学術バーQ</p></div></li>
+<li><time datetime="2026-10">2026年10月</time><div><p><a href="https://speakerdeck.com/mickey_0226/eccv2026-genception-eizou-seisei-ni-himerareta-chikara"><b>映像生成に秘められた力</b></a></p><p>名古屋ECCV2026読み会</p></div></li>
+<li><time datetime="2026-10">2026年10月</time><div><p><a href="https://speakerdeck.com/mickey_0226/eccv2026-genception-eizou-seisei-ni-himerareta-chikara"><b>映像生成に秘められた力</b></a></p><p>関東ECCV2026読み会</p></div></li>
+<li><time datetime="2026-10">2026年10月</time><div><p><b>視覚若手の会LENSって何？</b></p><p>KDDI AI技術共有会</p></div></li>
+<li><time datetime="2026-11">2026年11月</time><div><p><a href="https://speakerdeck.com/mickey_0226/202612-satou-ken-rinkou"><b>VLMには画像エンコーダが実は不要だった件について</b></a></p><p>speakerdeck</p></div></li>
+<li><time datetime="2026-12">2026年12月</time><div><p><a href="https://loftwork.com/jp/event/yofukashi-univ-03"><b>AI教育の最前線から考える「学び」の未来</b></a></p><p>株式会社ロフトワーク</p></div></li>
+<li><time datetime="2026-12">2026年12月</time><div><p><a href="https://mickey0226.github.io/lens-advent/"><b>視覚若手の会LENSの立ち上げ</b></a></p><p>LENS × cvpaper.challenge アドベントカレンダー</p></div></li>
+</ul>
+</section>
+
+<section id="activities">
+<h2>課外活動</h2>
+<div class="row">
+<img class="logo" src="img/lens.webp" alt="視覚若手の会LENSのアイコン" width="600" height="300">
+<div>
+<p><a href="https://lens-kousiki.com/"><b>視覚若手の会LENS</b></a></p>
+<p>設立・代表</p>
+<p>コンピュータービジョン分野の若手研究者の会 (合計600名)</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/kantocv.webp" alt="CV勉強会＠関東のロゴ" width="600" height="300">
+<div>
+<p><a href="https://kantocv.connpass.com/"><b>コンピュータビジョン勉強会＠関東</b></a></p>
+<p>幹事</p>
+<p>コンピュータービジョン分野の勉強会</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/science-tokyo.webp" alt="東京科学大学のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.isct.ac.jp/ja"><b>東京科学大</b></a><b> システム制御系</b></p>
+<p>系幹事</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/gakujutsu-bar-q.webp" alt="学術バーQのロゴ" width="600" height="300">
+<div>
+<p><a href="https://sites.google.com/view/q-gakujutsu/home"><b>学術バーQ</b></a></p>
+<p>運営・企画スタッフ</p>
+<p>モバイルオーダー・売上管理・分析など統合アプリの制作</p>
+</div>
+</div>
+</section>
+
+<section id="education">
+<h2>学歴</h2>
+<div class="row">
+<img class="logo" src="img/toin.webp" alt="桐蔭学園のロゴ" width="600" height="300">
+<div>
+<p><a href="https://toin.ac.jp/ele/"><b>桐蔭学園 小学部</b></a></p>
+<p>小学校, 剣道部，鼓笛隊に所属</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/toin.webp" alt="桐蔭学園のロゴ" width="600" height="300">
+<div>
+<p><a href="https://toin.ac.jp/ses/"><b>桐蔭学園 中等教育学校</b></a></p>
+<p>中高一貫，剣道部に所属</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/tetsuryokukai.webp" alt="鉄緑会のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.tetsuryokukai.co.jp/"><b>鉄緑会</b></a></p>
+<p>受験指導塾（選抜式）</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/titech.webp" alt="東京工業大学のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.titech.ac.jp/"><b>東京工業大学</b></a></p>
+<p>学士課程，成績優秀にて<b>3年半で早期卒業</b> (GPA3.95)</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/science-tokyo.webp" alt="東京科学大学のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.isct.ac.jp/ja"><b>東京科学大学</b></a></p>
+<p>修士課程，川上研究室，<b>首席卒業</b> (GPA 3.94)</p>
+</div>
+</div>
+<div class="row">
+<img class="logo" src="img/science-tokyo.webp" alt="東京科学大学のロゴ" width="600" height="300">
+<div>
+<p><a href="https://www.isct.ac.jp/ja"><b>東京科学大学</b></a></p>
+<p>博士後期課程, 川上研究室</p>
+</div>
+</div>
+</section>
+
+<section id="licenses">
+<h2>資格</h2>
+<p>TOEIC 895点, 普通自動車第一種運転免許（AT限定）</p>
+</section>
+
+</main>
+
+<div class="end" aria-hidden="true"><div class="sea"></div></div>
+
+<script>
+{
+// メールソフトが開かない環境でも使えるように、押したらアドレスもコピーする
+const link = document.getElementById('mail'), label = link.querySelector('p'), address = label.textContent;
+link.addEventListener('click', () => {
+  navigator.clipboard?.writeText(address).then(() => {
+    label.style.minWidth = label.offsetWidth + 'px';
+    label.textContent = document.documentElement.lang === 'en' ? 'Address copied' : 'アドレスをコピーしました';
+    setTimeout(() => { label.textContent = address; }, 2000);
+  }).catch(() => {});
+});
+}
+</script>
+
+<script>
+{
+// 背景の雲と鳥。下の表の数値を変えれば、位置・大きさ・速さを調整できる
+const root = document.documentElement, sky = document.querySelector('.sky'), scene = document.querySelector('.scene');
+const rng = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const n1 = n => +n.toFixed(1);
+
+// 雲の塊1つ = 楕円と、縁に並ぶ大小の丸。[中心x, 中心y, 横半径, 縦半径, 丸の数]。side=1で上側、-1で下側に丸を置く
+const lump = ([cx, cy, rx, ry, n], r, side) => {
+  let s = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  for (let i = 0; i <= n; i++) {
+    const q = ry * (i % 3 == 1 ? .42 + r() * .12 : .2 + r() * .14), a = Math.PI + Math.PI / n * (i + (r() - .5) * .5);
+    s += `<circle cx="${n1(cx + Math.cos(a) * (rx - q * .55))}" cy="${n1(cy + side * Math.sin(a) * (ry - q * .45))}" r="${n1(q)}"/>`;
+  }
+  return s;
+};
+// 影2段の上に、上が明るく下が淡い色の面を重ねる。光は右上から
+let id = 0;
+const near = ['#9fcdf3', '#c4e2fa', '#cfe7fb', '#fff'], far = ['#6db6ee', '#86c5f3', '#94cdf6', '#bfe1fb'];
+const cloud = (lumps, seed, [deep, mid, low, top], d = .08) => {
+  const r = rng(seed);
+  return lumps.map(h => {
+    const [cx, cy, rx, ry] = h, s = lump(h, r, 1), k = Math.min(rx, ry) * d, g = 'c' + id++;
+    return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${n1(cx + rx * .3)}" x2="${n1(cx - rx * .1)}" y1="${n1(cy - ry * .35)}" y2="${n1(cy + ry * .8)}"><stop stop-color="${top}"/><stop offset="1" stop-color="${low}"/></linearGradient><g fill="${deep}">${s}</g><g fill="${mid}" transform="translate(${n1(k * .6)} ${n1(-k)})">${s}</g><g fill="url(#${g})" transform="translate(${n1(k * 1.3)} ${n1(-k * 2.1)})">${s}</g>`;
+  }).join('');
+};
+const under = (lumps, seed) => {
+  const r = rng(seed);
+  return lumps.map(h => {
+    const [, cy, , ry] = h, s = lump(h, r, -1), g = 'c' + id++;
+    return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x2="0" y1="8" y2="${cy + ry}"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe7fb"/></linearGradient><g fill="#9fcdf3" transform="translate(-3 9)">${s}</g><g fill="#c4e2fa" transform="translate(-1 4)">${s}</g><g fill="url(#${g})">${s}</g>`;
+  }).join('');
+};
+// 本文の上端・下端になる雲。横1800pxで継ぎ目なくつながる。本文に隠れる側の端4pxは空けて、反対側の端に白い線がにじむのを防ぐ
+const edge = (up, h, body, cover = '') => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-up} 1800 ${up + h}"><defs><clipPath id="k"><path d="M0 ${up ? -up : 4}H1800V${up ? h - 4 : h}H0z"/></clipPath><g id="a">${body}</g></defs><g clip-path="url(#k)"><use href="#a" x="-1800"/><use href="#a"/><use href="#a" x="1800"/>${cover}</g></svg>`)}")`;
+const white = (lumps, seed) => { const r = rng(seed); return `<g fill="#fff">${lumps.map(h => lump(h, r, 1)).join('')}</g>`; };
+root.style.setProperty('--top', edge(40, 210,
+  cloud([[250, 96, 92, 40, 7], [1010, 88, 110, 46, 7], [1560, 100, 90, 38, 7]], 3, far) +
+  cloud([[90, 170, 150, 78, 8], [420, 150, 170, 92, 9], [720, 176, 130, 60, 8], [900, 160, 150, 80, 8], [1200, 140, 180, 100, 9], [1480, 172, 150, 70, 8], [1700, 164, 130, 74, 8]], 8, near) +
+  white([[0, 214, 170, 62, 9], [260, 220, 190, 78, 9], [560, 216, 170, 54, 9], [810, 222, 180, 74, 9], [1080, 218, 160, 58, 9], [1330, 222, 190, 80, 9], [1610, 216, 170, 56, 9]], 5) + '<path fill="#fff" d="M0 200H1800V210H0z"/>'));
+root.style.setProperty('--low', edge(0, 120, under([[60, 0, 180, 62, 9], [380, -6, 200, 84, 9], [650, 0, 150, 52, 8], [900, -4, 190, 74, 9], [1190, 0, 180, 58, 9], [1450, -6, 190, 86, 9], [1700, 0, 150, 54, 8]], 12), '<linearGradient id="w" gradientUnits="userSpaceOnUse" x2="0" y1="6" y2="52"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><path fill="url(#w)" d="M0 0H1800V52H0z"/>'));
+
+// 空を流れる雲 [形, 上からの位置(vh), 幅(px), 横断の秒数, 最初の位置(0〜1), 遠い雲か]
+const shapes = [
+  [[210, 96, 96, 62, 7], [110, 130, 84, 44, 6], [310, 134, 90, 46, 6], [205, 146, 120, 42, 5]],
+  [[210, 96, 96, 62, 7], [110, 130, 84, 44, 6], [310, 134, 90, 46, 6]],
+  [[160, 90, 90, 58, 7], [270, 110, 100, 54, 7], [80, 140, 80, 38, 6], [200, 146, 130, 44, 6], [340, 146, 74, 34, 5]]];
+const clouds = [[2, 48, 330, 190, .08], [1, 58, 130, 240, .7, 1], [0, 66, 230, 170, .52], [1, 80, 110, 260, .3, 1], [2, 84, 300, 200, .86]], small = [[1, 2, 96, 260, .34, 1], [1, 5, 70, 300, .62, 1]];
+const drift = ([k, y, w, d, at, dim], i) => `<svg class="drift${y < 9 ? ' high' : ''}" viewBox="0 0 420 200" style="top:${y < 9 ? y + 'vh' : `max(${y}vh,var(--name) + 20px)`};width:calc(${w}px*var(--s));animation-duration:${d}s;animation-delay:${-d * at}s">${cloud(shapes[k], 20 + i, dim ? far : near)}</svg>`;
+
+// 鳥は右向き、体の軸はy=80
+const art = {
+  swallow: ['#0b3560', '#164a80', `<path fill="#0b3560" d="M74 77C50 73 26 64 2 52C22 66 38 74 52 80C38 86 22 94 2 108C26 96 50 87 74 83ZM184 81C176 74 166 69 153 68C128 67 98 73 66 78V82C98 88 128 94 153 93C166 92 176 88 184 81Z"/><path fill="#fff" d="M148 88C126 91 100 86 78 81.500C100 82 126 82 146 79C152 81 153 86 148 88Z"/><path fill="#f2683f" d="M172 82C166 80 158 78 150 79C151 84 151 88 149 91C158 91 167 88 172 82Z"/>`],
+  gull: ['#fff', '#e4f1fb', `<path fill="#d9ebf9" d="M76 76L46 66C41 76 41 86 46 95L76 84Z"/><path fill="#fff" d="M176 80C169 72 160 68 148 68C124 67 98 73 68 77V83C98 88 124 93 148 92C160 92 169 88 176 80Z"/><path fill="#ff9330" d="M171 76.500L188 81L171 85C173 82 173 79 171 76.500Z"/><circle cx="163" cy="77" r="2.200" fill="#17324d"/>`, `<path fill="#5d83a8" d="M84 1C98 7 110 14 120 21C112 23 105 23 98 22C94 15 90 8 84 1Z"/>`, `<path fill="#5d83a8" d="M84 159C98 153 110 146 120 139C112 137 105 137 98 138C94 145 90 152 84 159Z"/>`]};
+const wing = {
+  swallow: ['M150 72C151 54 143 36 124 24C106 13 86 6 62 2C84 14 98 28 105 45C109 57 109 66 106 75Z', 'M150 88C151 106 143 126 124 139C106 150 84 157 58 161C82 148 97 134 104 116C109 104 109 95 106 85Z'],
+  gull: ['M146 74C148 58 146 46 138 37C126 23 108 11 84 1C94 15 101 27 103 40C105 54 104 64 100 76Z', 'M146 86C148 102 146 114 138 123C126 137 108 149 84 159C94 145 101 133 103 120C105 106 104 96 100 84Z']};
+const bird = (kind, [x, y, w], i) => {
+  const [c1, c2, body, tipA = '', tipB = ''] = art[kind], d = 2.6 + w / 34, t = `style="animation-duration:${n1(d)}s;animation-delay:${n1(-d * (i * .37 % 1))}s"`;
+  return `<svg viewBox="0 0 190 162" style="width:calc(${w}px*var(--b));left:calc(${x - w / 2}px*var(--b));top:calc(${y - w * .43}px*var(--b))"><g class="up" ${t}><path fill="${c2}" d="${wing[kind][0]}"/>${tipA}</g><g class="down" ${t}><path fill="${c1}" d="${wing[kind][1]}"/>${tipB}</g>${body}</svg>`;
+};
+// 群れ [置き場所, 鳥, 1周の秒数, 最初の位置(0〜1), 仲間[[前後px, 左右px, 大きさpx], ...], 通り道(画面の大きさから点を返す), 印]
+// 名前(b)のうしろは通らない: bより上か、bより下か、bの右側だけを飛ぶ。
+// bより上のもの(high)は、名前が見えている間は名前と一緒に動くscene側を、過ぎたら画面に固定のsky側を見せる
+const gulls = [[44, 0, 40], [6, -20, 34], [2, 22, 35], [-34, -36, 30], [-38, 40, 31]];
+const above = (W, H, b) => { const y = u => b.top * .5 - 6 + (u - .5) * Math.max(0, b.top - 110) * .8; return [[-160, y(.7)], [W * .25, y(.1)], [W * .55, y(.8)], [W * .8, y(.2)], [W + 160, y(.5)]]; };
+const flocks = [
+  [scene, 'gull', 52, .3, gulls, above],
+  [sky, 'gull', 52, .3, gulls, above, ' high'],
+  [sky, 'gull', 88, .62, [[0, 0, 19], [22, 9, 17], [40, -5, 18], [62, 7, 16]], (W, H, b) => { const y = b.bottom + 34; return [[W + 120, y + 26], [W * .7, y + 8], [W * .4, y + 22], [-120, y]]; }],
+  [sky, 'swallow', 30, .15, [[0, 0, 74], [-92, 30, 62]], (W, H, b) => { const t = Math.max(b.bottom + 90, H * .5), y = u => t + (H - t) * (.45 + (u - .45) * Math.min(1, W / 900)); return [[-420, y(.2)], [W * .1, y(.7)], [W * .34, y(.85)], [W * .52, y(.5)], [W * .42, y(.2)], [W * .3, y(.45)], [W * .5, y(.75)], [W * .8, y(.3)], [W + 420, y(.05)]]; }],
+  [sky, 'gull', 44, .55, [[30, 0, 58], [-30, -34, 48], [-44, 36, 50]], (W, H, b) => { const t = Math.max(b.bottom + 90, H * .5), y = u => t + (H - t) * (.6 + (u - .6) * Math.min(1, W / 900)); return [[W + 240, y(.8)], [W * .75, y(.45)], [W * .45, y(.75)], [W * .2, y(.35)], [-240, y(.6)]]; }],
+  [scene, 'swallow', 26, .42, [[0, 0, 66], [-78, 24, 56]], (W, H, b) => {
+    if (W - b.right < 320) { const y = u => b.bottom + 54 + (b.hero * .74 - b.bottom - 54) * u; return [[W + 300, y(.9)], [W * .7, y(.2)], [W * .3, y(.7)], [-300, y(.1)]]; }
+    const x = u => b.right + 150 + (W - b.right - 90) * u, y = u => b.hero * u;
+    return [[x(1.9), y(1)], [x(1.1), y(.74)], [x(.7), y(.5)], [x(.3), y(.5)], [x(.06), y(.34)], [x(.16), y(.14)], [x(.42), y(.16)], [x(.62), y(.32)], [x(1.05), y(.2)], [x(1.8), y(-.1)]]; }],
+];
+const route = p => p.map(([x, y], i) => {
+  if (!i) return `M${n1(x)} ${n1(y)}`;
+  const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i], d = p[i + 1] || c;
+  return `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]].map(n1).join(' ')}`;
+}).join('');
+
+const sun = '<circle cx="452" cy="118" r="128" fill="#fff" opacity=".1"/><circle cx="452" cy="118" r="98" fill="#fff" opacity=".16"/><circle cx="452" cy="118" r="68" fill="#ffe694"/>';
+const tower = [[600, 150, 118, 92, 8], [455, 235, 118, 96, 8], [690, 265, 150, 118, 9], [330, 370, 120, 96, 8], [545, 370, 180, 130, 9], [800, 400, 140, 118, 8], [175, 510, 140, 92, 8], [395, 520, 180, 126, 9], [660, 530, 210, 140, 10], [880, 560, 140, 110, 8]];
+scene.innerHTML = `<svg class="tower" viewBox="0 0 900 700">${sun}${cloud(tower, 11, near, .07)}</svg>` + small.map(drift).join('');
+sky.innerHTML = [...clouds, ...small].map(drift).join('');
+const flying = flocks.map(([box, kind, d, at, list, path, mark = ''], i) => {
+  const el = document.createElement('div');
+  el.className = 'fly' + mark;
+  el.style.cssText = `animation-name:fly${i};animation-duration:${d}s;animation-delay:${-d * at}s`;
+  el.innerHTML = list.map((m, i) => bird(kind, m, i)).join('');
+  box.append(el);
+  return path;
+});
+// 通り道を等速のコマに分け、位置と向きの動き(transform)にする。端末への負担が小さい
+const line = document.createElementNS('http://www.w3.org/2000/svg', 'path'), paths = document.head.appendChild(document.createElement('style'));
+const frames = (d, i) => {
+  line.setAttribute('d', d);
+  const len = line.getTotalLength(), N = 90;
+  let s = '', was = null;
+  for (let k = 0; k <= N; k++) {
+    const p = line.getPointAtLength(len * k / N), a = line.getPointAtLength(Math.max(0, len * k / N - 6)), c = line.getPointAtLength(Math.min(len, len * k / N + 6));
+    let deg = Math.atan2(c.y - a.y, c.x - a.x) * 180 / Math.PI;
+    if (was !== null) deg += Math.round((was - deg) / 360) * 360;
+    was = deg;
+    s += `${n1(k / N * 100)}%{transform:translate(${n1(p.x)}px,${n1(p.y)}px) rotate(${n1(deg)}deg)}`;
+  }
+  return `@keyframes fly${i}{${s}}`;
+};
+// 名前の位置を測って通り道を決める。画面の大きさが変わったら引き直す(スマホのアドレスバーの出入り程度では引き直さない)
+let was = [0, 0];
+const lay = () => {
+  const W = root.clientWidth, H = innerHeight;
+  if (W === was[0] && Math.abs(H - was[1]) < 160) return;
+  was = [W, H];
+  const r = document.querySelector('h1').getBoundingClientRect(), hero = document.querySelector('header').offsetHeight;
+  const text = document.createRange(); text.selectNodeContents(document.querySelector('h1'));
+  const t = text.getBoundingClientRect(), b = {top: r.top + scrollY, bottom: r.bottom + scrollY, right: t.right, hero};
+  root.style.setProperty('--b', Math.min(1, .55 + W / 2600));
+  root.style.setProperty('--name', n1(b.bottom) + 'px');
+  paths.textContent = flying.map((path, i) => frames(route(path(W, H, b)), i)).join('\n');
+};
+lay();
+addEventListener('resize', lay);
+document.fonts?.ready.then(() => { was = [0, 0]; lay(); });
+new IntersectionObserver(seen => root.classList.toggle('past', !seen.pop().isIntersecting)).observe(document.querySelector('h1'));
+}
+</script>
+
+<script>
+{
+// 日本語と英語の切り替え。本文のHTML(日本語)が元で、英語は下の表から差し替える。
+// 本文を直したら、対応する行も直す。表にない文章は、英語表示でも日本語のまま出る
+const en = {
+  '自己紹介': 'About me',
+  '小島瑞貴の写真': 'Photo of Mizuki Kojima',
+  '初めまして！私の名前は，小島瑞貴です！東京科学大学の博士課程の学生をしています．研究対象は，人工知能，特にコンピュータビジョンと呼ばれる領域です．私の研究の最終的な目標は，世界と人間の相互作用を解釈して理解することです．具体的には，世界モデルや，それに対する言語での接地などに興味があります．また，人間の相互作用も興味あります．コンピュータービジョン分野の若手研究者の会である視覚若手の会LENSを設立し，代表をしています．':
+    'Nice to meet you! My name is Mizuki Kojima! I am a PhD student at Institute of Science Tokyo. My research area is artificial intelligence, particularly the field known as computer vision. The ultimate goal of my research is to interpret and understand the interactions between the world and humans. More specifically, I am interested in topics such as world models and grounding them in language. I am also interested in human interaction. I founded and lead LENS (Learning and Exchange Network for Vision Studies), a community of young researchers in computer vision.',
+  '連絡先': 'Contact',
+  'メール': 'Email',
+
+  '国際会議論文': 'International Conference Papers',
+  '論文の概要図。入力画像どうしの幾何的一貫性と、CLIPを使った入力画像と描画画像の意味的一貫性を示す': 'Overview figure of the paper, showing the geometric consistency between input images and the CLIP-based semantic consistency between input and rendered images',
+  '論文の概要図。上段はK回のノイズ除去、下段は提案手法の1回のノイズ除去で、どちらも元画像との二乗誤差を取る': 'Overview figure of the paper. The top row shows denoising with K steps and the bottom row the single denoising step of the proposed method; both take the squared error from the original image',
+
+  '受賞': 'Awards',
+  '東京科学大学のロゴ': 'Institute of Science Tokyo logo',
+  '優秀修士論文発表賞': 'Excellent Master’s Thesis Presentation Award',
+  '東京科学大学 工学院 システム制御系': 'Department of Systems and Control Engineering, School of Engineering, Institute of Science Tokyo',
+  '上位3％, 2026': 'Top 3%, 2026',
+  'SSIIのロゴ': 'SSII logo',
+  '優秀学術賞': 'Outstanding Paper Award',
+  '第31回画像センシングシンポジウム（SSII2025）': '31st Symposium on Sensing via Image Information (SSII2025)',
+  '上位2.7%, 2025': 'Top 2.7%, 2025',
+
+  'インターンシップ': 'Internships',
+  '東芝のロゴ': 'Toshiba logo',
+  '株式会社 東芝': 'Toshiba Corporation',
+  '2024年 研究インターン（2週間）': 'Research Intern, 2024 (2 weeks)',
+  '3DGSの実用性に関する研究開発': 'Research and development on the practicality of 3DGS',
+  'デンソーのロゴ': 'DENSO logo',
+  '株式会社 デンソー': 'DENSO CORPORATION',
+  '2024年 研究インターン (3か月@ピッツバーグ)': 'Research Intern, 2024 (3 months in Pittsburgh)',
+  '放射輝度場表現の自動運転応用に関する研究開発': 'Research and development on applying radiance field representations to autonomous driving',
+  'KDDI総合研究所のロゴ': 'KDDI Research logo',
+  '株式会社 KDDI総合研究所': 'KDDI Research, Inc.',
+  '2026年 研究インターン (2週間)': 'Research Intern, 2026 (2 weeks)',
+  '三次元基盤モデルと映像生成モデルの実用に関する研究開発': 'Research and development on the practical use of 3D foundation models and video generation models',
+  'オックスフォード大学のロゴ': 'University of Oxford logo',
+  'オックスフォード大学 VGG研究室': 'Visual Geometry Group (VGG), University of Oxford',
+  '2026年 研究滞在 (4か月)': 'Research Stay, 2026 (4 months)',
+
+  '発表・登壇・記事': 'Presentations, Talks, and Articles',
+  'さわって、動かす、人工知能': 'Hands-On Artificial Intelligence',
+  'Transformerの推論を線形時間にして皆を驚かせましょう': 'Let’s Amaze Everyone by Making Transformer Inference Linear-Time',
+  '動画生成と三次元生成を融合して最強の生成モデルを作ろう': 'Let’s Fuse Video Generation and 3D Generation to Build the Ultimate Generative Model',
+  'AI研究最前線': 'Frontiers of AI Research',
+  '三次元領域の現在と展望': 'The 3D Field: Current State and Outlook',
+  'Zozo Research 技術共有会': 'Zozo Research Tech Sharing Session',
+  '学術バーQってどんなところ？？': 'What Kind of Place Is Academic Bar Q??',
+  '異分野交流のハードルを下げるBAR': 'The BAR That Lowers the Barriers to Interdisciplinary Exchange',
+  '画像生成モデルは1つの損失関数（FID）を入れるだけで性能が激変するらしい': 'Apparently, Adding Just One Loss Function (FID) Transforms the Performance of Image Generation Models',
+  '視覚若手の会LENSって何？？': 'What Is LENS??',
+  '人間とAIは、どのように世界を『見ている』のか': 'How Do Humans and AI “See” the World?',
+  '映像生成に秘められた力': 'The Hidden Power of Video Generation',
+  '名古屋ECCV2026読み会': 'ECCV2026 Paper Reading Session in Nagoya',
+  '関東ECCV2026読み会': 'ECCV2026 Paper Reading Session in Kanto',
+  '視覚若手の会LENSって何？': 'What Is LENS?',
+  'KDDI AI技術共有会': 'KDDI AI Tech Sharing Session',
+  'VLMには画像エンコーダが実は不要だった件について': 'It Turns Out VLMs Never Actually Needed an Image Encoder',
+  'AI教育の最前線から考える「学び」の未来': 'The Future of “Learning” as Seen from the Forefront of AI Education',
+  '株式会社ロフトワーク': 'Loftwork Inc.',
+  '視覚若手の会LENSの立ち上げ': 'Launching LENS',
+  'LENS × cvpaper.challenge アドベントカレンダー': 'LENS × cvpaper.challenge Advent Calendar',
+
+  '課外活動': 'Extracurricular Activities',
+  '視覚若手の会LENSのアイコン': 'LENS icon',
+  '視覚若手の会LENS': 'LENS (Learning and Exchange Network for Vision Studies)',
+  '設立・代表': 'Founder and Lead',
+  'コンピュータービジョン分野の若手研究者の会 (合計600名)': 'A community of young researchers in computer vision (600 members in total)',
+  'CV勉強会＠関東のロゴ': 'CV Study Group @ Kanto logo',
+  'コンピュータビジョン勉強会＠関東': 'Computer Vision Study Group @ Kanto',
+  '幹事': 'Organizer',
+  'コンピュータービジョン分野の勉強会': 'A study group on computer vision',
+  '東京科学大': 'Institute of Science Tokyo',
+  ' システム制御系': ', Department of Systems and Control Engineering',
+  '系幹事': 'Department Representative',
+  '学術バーQのロゴ': 'Academic Bar Q logo',
+  '学術バーQ': 'Academic Bar Q',
+  '運営・企画スタッフ': 'Operations and Planning Staff',
+  'モバイルオーダー・売上管理・分析など統合アプリの制作': 'Developing an integrated app for mobile ordering, sales management, analytics, and more',
+
+  '学歴': 'Education',
+  '桐蔭学園のロゴ': 'Toin Gakuen logo',
+  '桐蔭学園 小学部': 'Toin Gakuen Elementary School',
+  '小学校, 剣道部，鼓笛隊に所属': 'Elementary school, member of the kendo club and the fife and drum corps',
+  '桐蔭学園 中等教育学校': 'Toin Gakuen Secondary School',
+  '中高一貫，剣道部に所属': 'Combined junior and senior high school, member of the kendo club',
+  '鉄緑会のロゴ': 'Tetsuryokukai logo',
+  '鉄緑会': 'Tetsuryokukai',
+  '受験指導塾（選抜式）': 'Prep school for university entrance exams (selective admission)',
+  '東京工業大学のロゴ': 'Tokyo Institute of Technology logo',
+  '東京工業大学': 'Tokyo Institute of Technology',
+  '学士課程，成績優秀にて': 'Bachelor’s program, ',
+  '3年半で早期卒業': 'graduated early in 3.5 years',
+  ' (GPA3.95)': ' with excellent grades (GPA 3.95)',
+  '東京科学大学': 'Institute of Science Tokyo',
+  '修士課程，川上研究室，': 'Master’s program, Kawakami Lab, ',
+  '首席卒業': 'graduated first in class',
+  '博士後期課程, 川上研究室': 'Doctoral program, Kawakami Lab',
+
+  '資格': 'Qualifications',
+  'TOEIC 895点, 普通自動車第一種運転免許（AT限定）': 'TOEIC 895, Class 1 driver’s license for ordinary vehicles (automatic transmission only)',
+};
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const english = ja => en[ja] ?? ja.replace(/^(\d+)年(\d+)月$/, (_, y, m) => `${months[m - 1]} ${y}`);
+
+// 本文の文章・画像の説明・読み上げ用の名前を集め、英語が違うものだけを [場所, 日本語, 英語] で控える
+const root = document.documentElement, main = document.querySelector('main'), title = document.title, found = [];
+for (const name of ['alt', 'aria-label']) for (const el of main.querySelectorAll(`[${name}]`)) found.push(el.getAttributeNode(name));
+for (const text = document.createTreeWalker(main, NodeFilter.SHOW_TEXT); text.nextNode();) found.push(text.currentNode);
+const words = found.map(node => [node, node.nodeValue, english(node.nodeValue)]).filter(([, ja, en]) => ja !== en);
+
+const bar = document.createElement('div');
+bar.id = 'lang';
+bar.lang = 'en';
+bar.setAttribute('role', 'group');
+bar.setAttribute('aria-label', 'Language');
+bar.innerHTML = '<button type="button" value="ja">Japanese</button><button type="button" value="en">English</button>';
+const show = lang => {
+  root.lang = lang;
+  document.title = lang === 'en' ? 'Mizuki Kojima' : title;
+  for (const [node, ja, en] of words) node.nodeValue = lang === 'en' ? en : ja;
+  for (const button of bar.children) button.setAttribute('aria-pressed', button.value === lang);
+};
+bar.addEventListener('click', e => { if (e.target.value) show(e.target.value); });
+show('ja');
+document.querySelector('h1').lang = 'ja';
+document.querySelector('header').before(bar);
+}
+</script>
+
+</body>
+</html>
