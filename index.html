@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a56bd">
+<meta name="theme-color" content="#1c52a0">
 <title>小島瑞貴（Mizuki Kojima）のホームページ</title>
 <meta name="description" content="小島瑞貴（Mizuki Kojima）の個人ホームページ．東京科学大学の博士課程で，人工知能，特にコンピュータビジョンを研究しています．視覚若手の会LENSの設立・代表．論文，受賞，インターンシップ，発表，経歴を載せています．">
 <meta name="google-site-verification" content="B3XaczX3rrL0EAjPFJ1uNsLJIyZKhlDZGmauFhvgtBg">
@@ -60,7 +60,8 @@
 :root{color-scheme:light;--ink:#2b3f55;--deep:#0b2545;--mute:#4f647a;--link:#0062c4;--line:#dce5ed;
 --t1:14px;--t2:16px;--t3:18px;--t4:22px;--t5:28px;
 --gut:clamp(20px,5vw,64px);--edge:max(var(--gut),calc(50% - 560px));--hero:clamp(440px,56vh,620px);--s:1;--rift:calc(288px*var(--s));
---top:url(img/cloud-bank.webp);--low:url(img/cloud-base.webp)}
+--top:url(img/cloud-bank.webp);--low:url(img/cloud-base.webp);
+--haze:linear-gradient(rgb(207 228 244/0) 12%,rgb(207 228 244/.22) 40%,rgb(207 228 244/.62) 66%,rgb(207 228 244/.85) 84%)} /* 遠くほど白くかすむ空気 */
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;background:#4fb0f3}
 body{position:relative;margin:0;overflow-x:clip;color:var(--ink);font:var(--t2)/1.7 "LINE Seed JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Noto Sans JP",sans-serif;letter-spacing:.02em;line-break:strict;overflow-wrap:anywhere;text-autospace:normal}
@@ -81,11 +82,11 @@ section{position:relative;padding:56px var(--edge);background:#fff}
 h2{margin:0;font-size:var(--t5);font-weight:800;line-height:1.3;font-feature-settings:"palt";letter-spacing:.03em;word-break:auto-phrase}
 #papers,#internships,#activities{margin-top:var(--rift);padding-top:32px}
 #awards,#talks,#education,#licenses{margin-top:-1px} /* 章の境目に空が細く透けるのを防ぐ */
-#about::before,#papers::before,#internships::before,#activities::before,#about::after,#awards::after,#talks::after,#licenses::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none;background:var(--top) 0 100%/calc(1800px*var(--s)) auto repeat-x}
-#about::before,#papers::before,#internships::before,#activities::before{bottom:calc(100% - 9px);height:calc(250px*var(--s))}
-#about::after,#awards::after,#talks::after,#licenses::after{top:calc(100% - 9px);height:calc(110px*var(--s));background-image:var(--low);background-position:0 0}
-#papers::before,#awards::after{background-position-x:calc(-640px*var(--s))}
-#internships::before,#talks::after{background-position-x:calc(-1180px*var(--s))}
+#about::before,#papers::before,#internships::before,#activities::before,#about::after,#awards::after,#talks::after,#licenses::after{content:"";position:absolute;z-index:-1;left:0;right:0;pointer-events:none;background:var(--top) 0 100%/calc(1620px*var(--s)) auto repeat-x}
+#about::before,#papers::before,#internships::before,#activities::before{bottom:calc(100% - 9px);height:calc(250px*var(--s));background-image:var(--top),var(--haze);background-size:calc(1620px*var(--s)) auto,100% 100%}
+#about::after,#awards::after,#talks::after,#licenses::after{top:calc(100% - 9px);height:calc(104px*var(--s));background-image:var(--low);background-position:0 0;background-size:calc(1440px*var(--s)) auto}
+#papers::before,#awards::after{background-position-x:calc(-560px*var(--s))}
+#internships::before,#talks::after{background-position-x:calc(-1080px*var(--s))}
 #activities::before,#licenses::after{background-position-x:calc(-300px*var(--s))}
 
 #about{padding-top:24px}
@@ -155,32 +156,30 @@ h2+*{margin-top:24px}
 
 /* 空・雲・鳥。クリックや文字選択の対象にならない */
 .sky,.scene{z-index:-2;top:0;left:0;width:100%;overflow:hidden;pointer-events:none}
-.sky{position:fixed;height:100vh;height:100lvh;background:linear-gradient(#0a56bd,#1a7fe0 34%,#5ab6f5 68%,#c5e9fd) 0 0/100% max(100%,760px)}
-.scene{position:absolute;z-index:-1;height:calc(var(--hero) + 30px)}
+.sky{position:fixed;height:100vh;height:100lvh;background:linear-gradient(#1c52a0,#2560b0 20%,#3575c4 40%,#4a8bd3 58%,#69a5e0 72%,#8fbfea 84%,#b4d5f0 93%,#cfe4f4) 0 0/100% max(100%,760px)}
+.scene{position:absolute;z-index:-1;height:calc(var(--hero) + 30px);background:#cfe4f4 linear-gradient(#1c52a0,#2560b0 20%,#3575c4 40%,#4a8bd3 58%,#69a5e0 72%,#8fbfea 84%,#b4d5f0 93%,#cfe4f4) 0 0/100% var(--hero) no-repeat}
+.cirrus{top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:0 0;mix-blend-mode:screen} /* 高い空のすじ雲。黒地に白の絵を、光の足し算で空に重ねる */
 .sky img,.scene img,.scene i{position:absolute}
-.tower{position:absolute;right:-5vw;top:calc(var(--hero)*.17);width:clamp(640px,62vw,1160px);aspect-ratio:9/7}
-.tower img{left:-1.111%;top:2.857%;width:117.778%;height:auto}
-.tower i{left:50%;top:17.2%;aspect-ratio:1;translate:-50% -50%;border-radius:50%}
-.sun{width:115.5%;background:radial-gradient(closest-side,rgb(255 255 255/.999) 0%,rgb(255 255 255/.992) 2.3%,rgb(255 254 249/.976) 3.5%,rgb(255 252 243/.941) 4.4%,rgb(255 250 237/.877) 5.4%,rgb(255 248 230/.77) 6.5%,rgb(255 246 223/.63) 8.1%,rgb(255 247 224/.503) 10.4%,rgb(255 248 228/.414) 13.5%,rgb(255 250 235/.329) 17.7%,rgb(255 252 243/.247) 23.5%,rgb(252 254 254/.175) 31.2%,rgb(249 253 255/.115) 40.8%,rgb(244 251 255/.066) 53.1%,rgb(241 250 255/.032) 67.3%,rgb(241 250 255/.011) 82.7%,transparent 100%)}
-.sun::before,.sun::after{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,transparent 3%,#000 8%,rgb(0 0 0/.55) 24%,rgb(0 0 0/.18) 52%,transparent 84%);mask:radial-gradient(closest-side,transparent 3%,#000 8%,rgb(0 0 0/.55) 24%,rgb(0 0 0/.18) 52%,transparent 84%);background:conic-gradient(rgb(255 253 244/0) 0deg,rgb(255 253 244/0) 5.3deg,rgb(255 253 244/.06) 9.8deg,rgb(255 253 244/.14) 13.6deg,rgb(255 253 244/.06) 17.3deg,rgb(255 253 244/0) 21.9deg,rgb(255 253 244/0) 32.9deg,rgb(255 253 244/.04) 36.3deg,rgb(255 253 244/.09) 39.1deg,rgb(255 253 244/.04) 41.9deg,rgb(255 253 244/0) 45.3deg,rgb(255 253 244/0) 58.5deg,rgb(255 253 244/.11) 61.4deg,rgb(255 253 244/.27) 63.8deg,rgb(255 253 244/.11) 66.2deg,rgb(255 253 244/0) 69.2deg,rgb(255 253 244/0) 81.1deg,rgb(255 253 244/.07) 85.8deg,rgb(255 253 244/.16) 89.7deg,rgb(255 253 244/.07) 93.6deg,rgb(255 253 244/0) 98.4deg,rgb(255 253 244/0) 100.6deg,rgb(255 253 244/.07) 106.4deg,rgb(255 253 244/.17) 111.1deg,rgb(255 253 244/.07) 115.8deg,rgb(255 253 244/0) 121.6deg,rgb(255 253 244/0) 126.2deg,rgb(255 253 244/.12) 132.4deg,rgb(255 253 244/.28) 137.5deg,rgb(255 253 244/0) 138.8deg,rgb(255 253 244/.12) 142.5deg,rgb(255 253 244/.03) 144.9deg,rgb(255 253 244/0) 148.7deg,rgb(255 253 244/.07) 149.9deg,rgb(255 253 244/.03) 154.9deg,rgb(255 253 244/0) 161deg,rgb(255 253 244/0) 173.9deg,rgb(255 253 244/.04) 177deg,rgb(255 253 244/.09) 179.6deg,rgb(255 253 244/.04) 182.1deg,rgb(255 253 244/0) 185.2deg,rgb(255 253 244/0) 198.6deg,rgb(255 253 244/.12) 204.7deg,rgb(255 253 244/.28) 209.7deg,rgb(255 253 244/.12) 214.8deg,rgb(255 253 244/0) 220.9deg,rgb(255 253 244/0) 223.1deg,rgb(255 253 244/.07) 226.9deg,rgb(255 253 244/.17) 229.9deg,rgb(255 253 244/.07) 233deg,rgb(255 253 244/0) 236.7deg,rgb(255 253 244/0) 252.5deg,rgb(255 253 244/.08) 255.1deg,rgb(255 253 244/.19) 257.2deg,rgb(255 253 244/.08) 259.3deg,rgb(255 253 244/0) 261.9deg,rgb(255 253 244/0) 266.8deg,rgb(255 253 244/.1) 269.1deg,rgb(255 253 244/.25) 271deg,rgb(255 253 244/.1) 272.9deg,rgb(255 253 244/0) 275.2deg,rgb(255 253 244/0) 293.2deg,rgb(255 253 244/.11) 296.7deg,rgb(255 253 244/.27) 299.6deg,rgb(255 253 244/.11) 302.5deg,rgb(255 253 244/0) 306deg,rgb(255 253 244/0) 314.2deg,rgb(255 253 244/.03) 317.8deg,rgb(255 253 244/.07) 320.7deg,rgb(255 253 244/.03) 323.6deg,rgb(255 253 244/0) 327.2deg,rgb(255 253 244/0) 344deg,rgb(255 253 244/.12) 346.5deg,rgb(255 253 244/.3) 348.6deg,rgb(255 253 244/.12) 350.6deg,rgb(255 253 244/0) 353.2deg,rgb(255 253 244/0) 360deg);animation:ray 70s ease-in-out infinite alternate}
-.sun::after{background:conic-gradient(rgb(255 253 244/0) 0deg,rgb(255 253 244/0) .5deg,rgb(255 253 244/.01) 4.3deg,rgb(255 253 244/.03) 7.5deg,rgb(255 253 244/.01) 10.6deg,rgb(255 253 244/0) 14.4deg,rgb(255 253 244/0) 15.9deg,rgb(255 253 244/.01) 19.9deg,rgb(255 253 244/.04) 23.2deg,rgb(255 253 244/.01) 26.5deg,rgb(255 253 244/0) 30.5deg,rgb(255 253 244/0) 33deg,rgb(255 253 244/.01) 36.7deg,rgb(255 253 244/.03) 39.8deg,rgb(255 253 244/.01) 42.8deg,rgb(255 253 244/0) 46.5deg,rgb(255 253 244/0) 60.2deg,rgb(255 253 244/.03) 62.2deg,rgb(255 253 244/.06) 63.8deg,rgb(255 253 244/.03) 65.5deg,rgb(255 253 244/0) 67.5deg,rgb(255 253 244/0) 69.8deg,rgb(255 253 244/.04) 74.2deg,rgb(255 253 244/.1) 77.9deg,rgb(255 253 244/.04) 81.5deg,rgb(255 253 244/0) 85.9deg,rgb(255 253 244/0) 89.9deg,rgb(255 253 244/.07) 93.3deg,rgb(255 253 244/.17) 96deg,rgb(255 253 244/.07) 98.8deg,rgb(255 253 244/0) 102.2deg,rgb(255 253 244/0) 104.4deg,rgb(255 253 244/.08) 108.5deg,rgb(255 253 244/.2) 111.9deg,rgb(255 253 244/.08) 115.3deg,rgb(255 253 244/0) 119.5deg,rgb(255 253 244/0) 123.7deg,rgb(255 253 244/.07) 125.8deg,rgb(255 253 244/.18) 127.5deg,rgb(255 253 244/.07) 129.2deg,rgb(255 253 244/0) 131.2deg,rgb(255 253 244/0) 141.4deg,rgb(255 253 244/.06) 145deg,rgb(255 253 244/.15) 147.9deg,rgb(255 253 244/.06) 150.7deg,rgb(255 253 244/0) 154.3deg,rgb(255 253 244/0) 160.5deg,rgb(255 253 244/.05) 162.2deg,rgb(255 253 244/.11) 163.6deg,rgb(255 253 244/.05) 165deg,rgb(255 253 244/0) 166.7deg,rgb(255 253 244/0) 175.9deg,rgb(255 253 244/.02) 179.6deg,rgb(255 253 244/.04) 182.6deg,rgb(255 253 244/.02) 185.6deg,rgb(255 253 244/0) 189.3deg,rgb(255 253 244/0) 192.9deg,rgb(255 253 244/.03) 196deg,rgb(255 253 244/.06) 198.6deg,rgb(255 253 244/.03) 201.2deg,rgb(255 253 244/0) 204.4deg,rgb(255 253 244/0) 212.8deg,rgb(255 253 244/.05) 215.3deg,rgb(255 253 244/.11) 217.4deg,rgb(255 253 244/.05) 219.5deg,rgb(255 253 244/0) 222.1deg,rgb(255 253 244/0) 227.7deg,rgb(255 253 244/.03) 229.4deg,rgb(255 253 244/.06) 230.9deg,rgb(255 253 244/.03) 232.3deg,rgb(255 253 244/0) 234.1deg,rgb(255 253 244/0) 238.5deg,rgb(255 253 244/.01) 242.3deg,rgb(255 253 244/.03) 245.4deg,rgb(255 253 244/.01) 248.5deg,rgb(255 253 244/0) 252.2deg,rgb(255 253 244/0) 258.8deg,rgb(255 253 244/.03) 260.8deg,rgb(255 253 244/.06) 262.5deg,rgb(255 253 244/.03) 264.1deg,rgb(255 253 244/0) 266.1deg,rgb(255 253 244/0) 278.1deg,rgb(255 253 244/.07) 281.8deg,rgb(255 253 244/.17) 284.9deg,rgb(255 253 244/.07) 288deg,rgb(255 253 244/0) 289.6deg,rgb(255 253 244/0) 291.8deg,rgb(255 253 244/.09) 293.6deg,rgb(255 253 244/.22) 296.9deg,rgb(255 253 244/.09) 300.2deg,rgb(255 253 244/0) 304.3deg,rgb(255 253 244/0) 313.3deg,rgb(255 253 244/.02) 316.2deg,rgb(255 253 244/.06) 318.6deg,rgb(255 253 244/.02) 320.9deg,rgb(255 253 244/0) 323.8deg,rgb(255 253 244/0) 330.3deg,rgb(255 253 244/.02) 333.1deg,rgb(255 253 244/.04) 335.4deg,rgb(255 253 244/.02) 337.7deg,rgb(255 253 244/0) 340.5deg,rgb(255 253 244/0) 342.9deg,rgb(255 253 244/.01) 345.4deg,rgb(255 253 244/.04) 347.4deg,rgb(255 253 244/.01) 349.3deg,rgb(255 253 244/0) 351.8deg,rgb(255 253 244/0) 360deg);animation-duration:110s;animation-direction:alternate-reverse}
-.glare{width:44.5%;background:radial-gradient(closest-side,rgb(255 255 255/.993) 0%,rgb(255 255 255/.974) 5%,rgb(255 252 245/.925) 8%,rgb(255 250 238/.832) 10.5%,rgb(255 248 229/.657) 13.5%,rgb(255 246 221/.447) 17%,rgb(255 247 224/.273) 22%,rgb(255 248 228/.175) 29%,rgb(255 250 235/.102) 39%,rgb(255 252 243/.05) 52%,rgb(254 254 253/.018) 69%,transparent 100%)}
+.tower{position:absolute;right:-4.2vw;top:calc(var(--hero)*.03);width:clamp(754px,73vw,1366px);aspect-ratio:25/16}
+.tower img{left:0;top:0;width:100%;height:auto}
+.tower i,.tower .star{left:54.3%;top:32.5%;translate:-50% -50%}
+.tower i{aspect-ratio:1;border-radius:50%}
+.sun{width:98%;background:radial-gradient(closest-side,rgb(255 255 255/.998) 0%,rgb(255 255 255/.985) 2.3%,rgb(255 254 253/.94) 3.5%,rgb(255 254 250/.855) 4.4%,rgb(255 253 248/.742) 5.4%,rgb(255 252 245/.625) 6.5%,rgb(255 251 242/.532) 8.1%,rgb(255 251 242/.456) 10.4%,rgb(255 252 244/.384) 13.5%,rgb(255 253 247/.311) 17.7%,rgb(255 254 250/.239) 23.5%,rgb(252 254 255/.173) 31.2%,rgb(248 253 255/.116) 40.8%,rgb(243 251 255/.068) 53.1%,rgb(239 250 255/.033) 67.3%,rgb(239 250 255/.012) 82.7%,transparent 100%)}
+.glare{width:37.8%;background:radial-gradient(closest-side,rgb(255 255 255/.977) 0%,rgb(255 255 255/.91) 5%,rgb(255 254 251/.75) 8%,rgb(255 253 248/.565) 10.5%,rgb(255 252 244/.393) 13.5%,rgb(255 251 241/.293) 17%,rgb(255 251 242/.222) 22%,rgb(255 252 244/.156) 29%,rgb(255 253 247/.095) 39%,rgb(255 254 250/.049) 52%,rgb(254 254 254/.019) 69%,transparent 100%)}
+.tower .star{width:68%;mix-blend-mode:screen} /* 太陽の光芒。レンズの絞りで光が曲がる様子を計算した絵(黒地)を、光の足し算で重ねる */
 .end{position:relative;overflow:hidden;height:calc(480px*var(--s))}
-.sea{position:absolute;left:0;right:0;bottom:-9px;height:calc(250px*var(--s));background:var(--top) calc(-900px*var(--s)) 100%/calc(1800px*var(--s)) auto repeat-x}
+.sea{position:absolute;left:0;right:0;bottom:-9px;height:calc(250px*var(--s));background:var(--top) calc(-810px*var(--s)) 100%/calc(1620px*var(--s)) auto repeat-x,var(--haze)}
 .drift{left:0;height:auto;animation:drift linear infinite}
 .birds{position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
-.sky .high{opacity:0;transition:opacity .8s}
-.past .sky .high{opacity:1}
-@keyframes ray{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes drift{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 10%))}}
-@media(prefers-reduced-motion:reduce){.drift,.sun::before,.sun::after{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.drift{animation-play-state:paused}}
 
 /* 日本語と英語の切り替え。後ろを鳥が通っても読めるように、空と同じ青で塗る */
 #lang{position:absolute;z-index:1;top:20px;right:var(--edge);display:flex;padding:2px;border-radius:22px;background:#fff}
-#lang button{height:40px;margin:0;padding:0 16px;border:0;border-radius:20px 0 0 20px;background:#0b57bd;color:#fff;font:inherit;font-size:var(--t1);font-weight:700;cursor:pointer}
+#lang button{height:40px;margin:0;padding:0 16px;border:0;border-radius:20px 0 0 20px;background:#2359a8;color:#fff;font:inherit;font-size:var(--t1);font-weight:700;cursor:pointer}
 #lang button+button{border-radius:0 20px 20px 0}
 #lang [aria-pressed=false]:hover{text-decoration:underline 2px;text-underline-offset:.3em}
-#lang [aria-pressed=true]{background:none;color:#0b57bd;cursor:default}
+#lang [aria-pressed=true]{background:none;color:#2359a8;cursor:default}
 [lang=en] h2{letter-spacing:0}
 #lang button:focus-visible{outline-color:currentColor;outline-offset:-6px;border-radius:20px}
 
@@ -211,14 +210,18 @@ h2+*,#education h2+.row,.row:nth-of-type(2){margin-top:0}
 @media(min-width:1100px){
 .talks li>div{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:32px;align-items:baseline}
 }
-@media(max-width:959px){:root{--s:.8}}
+@media(max-width:959px){:root{--s:.8}.cirrus{object-position:34% 0}.tower{right:-60px;top:calc(var(--hero)*.32);width:600px}}
 @media(max-width:639px){
 :root{--s:.62;--hero:clamp(380px,50vh,460px)}
+.cirrus{object-position:38% 0}
 section{padding-block:32px}
 header{padding-top:92px}
 .profile img{width:160px;margin:-132px 0 16px auto;border-width:6px}
 .profile div{font-size:var(--t2)}
-.tower{right:-250px;top:calc(var(--hero)*.52);width:560px}
+.tower{right:-88px;top:calc(var(--hero)*.41);width:480px}
+.sun{width:76%}
+.glare{width:32%}
+.tower .star{width:56%}
 .talks time{font-size:var(--t1)}
 #education .row{grid-template-columns:118px minmax(0,1fr);column-gap:18px}
 #education .logo{--k:.7}
@@ -229,9 +232,9 @@ header{padding-top:92px}
 </head>
 <body>
 
-<!-- 雲の絵(img/cloud-*.webp)は、元の雲と同じ配置をBlenderで立体にして描いたもの -->
-<div class="sky" aria-hidden="true"></div>
-<div class="scene" aria-hidden="true"><div class="tower"><i class="sun"></i><img src="img/cloud-tower.webp" alt="" width="1590" height="1020" fetchpriority="high"><i class="glare"></i></div></div>
+<!-- 雲の絵(img/cloud-*.webp)は、湿った空気が昇って雲になる様子と、雲の中での光の散乱を計算して描いたもの -->
+<div class="sky" aria-hidden="true"><img class="cirrus" src="img/cirrus-2.webp" alt="" width="2100" height="1010"></div>
+<div class="scene" aria-hidden="true"><img class="cirrus" src="img/cirrus-1.webp" alt="" width="2340" height="630"><div class="tower"><i class="sun"></i><img src="img/cloud-tower.webp" alt="" width="1920" height="1229" fetchpriority="high"><i class="glare"></i><img class="star" src="img/sun.webp" alt="" width="900" height="900"></div></div>
 <canvas class="birds" aria-hidden="true"></canvas>
 
 <header>
@@ -463,21 +466,11 @@ link.addEventListener('click', () => {
 
 <script>
 {
-// 背景の雲。下の表の数値を変えれば、位置・大きさ・速さを調整できる。鳥は birds.js
-const root = document.documentElement, sky = document.querySelector('.sky'), scene = document.querySelector('.scene');
-
-// 空を流れる雲 [絵の番号, 上からの位置(vh), 幅(px), 横断の秒数, 最初の位置(0〜1)]。絵は 0と2が近い雲、1が遠い雲
-const clouds = [[2, 48, 330, 190, .08], [1, 58, 130, 240, .7], [0, 66, 230, 170, .52], [1, 80, 110, 260, .3], [2, 84, 300, 200, .86]], small = [[1, 2, 96, 260, .34], [1, 5, 70, 300, .62]];
-const drift = ([k, y, w, d, at]) => `<img class="drift${y < 9 ? ' high' : ''}" src="img/cloud-${k + 1}.webp" alt="" style="top:${y < 9 ? y + 'vh' : `max(${y}vh,var(--name) + 20px)`};width:calc(${w}px*var(--s));animation-duration:${d}s;animation-delay:${-d * at}s">`;
-
-scene.insertAdjacentHTML('beforeend', small.map(drift).join(''));
-sky.innerHTML = [...clouds, ...small].map(drift).join('');
-// 低い雲が名前の後ろを通らないように、名前の下端を測って渡す
-const lay = () => root.style.setProperty('--name', Math.round(document.querySelector('h1').getBoundingClientRect().bottom + scrollY) + 'px');
-lay();
-addEventListener('resize', lay);
-document.fonts?.ready.then(lay);
-new IntersectionObserver(seen => root.classList.toggle('past', !seen.pop().isIntersecting)).observe(document.querySelector('h1'));
+// 空を流れる雲。章の間の空に見える。鳥は birds.js
+// [絵の番号, 上からの位置(vh), 幅(px), 横断の秒数, 最初の位置(0〜1)]
+const clouds = [[1, 60, 260, 210, .5], [0, 76, 120, 260, .8]];
+document.querySelector('.sky').insertAdjacentHTML('beforeend', clouds.map(([k, y, w, d, at]) =>
+  `<img class="drift" src="img/cloud-${k + 1}.webp" alt="" style="top:${y}vh;width:calc(${w}px*var(--s));animation-duration:${d}s;animation-delay:${-d * at}s">`).join(''));
 }
 </script>
 

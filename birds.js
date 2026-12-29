@@ -14,7 +14,7 @@ const curve = pts => t => {                                   // 点 [t, 値] �
 const zip = (t, v) => curve(t.map((x, i) => [x, v[i]]));
 const shape = {
   gull: {
-    wrist: .42, wx: .06,
+    wrist: .42, wx: .06, feathers: 25, notch: .016,
     span: [0, .12, .25, .40, .55, .70, .84, .94, 1],
     lead: [.110, .128, .165, .205, .172, .070, -.068, -.180, -.268],
     trail: [-.150, -.134, -.102, -.070, -.070, -.104, -.172, -.232, -.274],
@@ -24,7 +24,7 @@ const shape = {
     tail: { from: -.27, inner: [[0, -.27, 0], [.5, -.40, 0], [1, -.475, 0]], outer: [[0, -.27, .035], [.5, -.38, .080], [1, -.462, .118]] }
   },
   swallow: {
-    wrist: .31, wx: .05,
+    wrist: .31, wx: .05, feathers: 21, notch: .013,
     span: [0, .14, .30, .45, .60, .75, .90, 1],
     lead: [.110, .150, .172, .128, .030, -.112, -.300, -.450],
     trail: [-.120, -.104, -.088, -.100, -.150, -.236, -.362, -.456],
@@ -50,10 +50,10 @@ const build = kind => {
   // 体(くちばし・頭・胴)
   const xs = S.body.map(b => b[0]), at = k => curve(S.body.map((b, i) => [i / (S.body.length - 1), b[k]])), bx = at(0), ry = at(1), rz = at(2), zc = at(3);
   sheet(44, 20, (u, v) => { const a = v * 2 * Math.PI; return [bx(u), Math.max(0, ry(u)) * Math.sin(a), zc(u) + Math.max(0, rz(u)) * Math.cos(a)]; }, (u, v) => [PART.body, bx(u), Math.cos(v * 2 * Math.PI), 0], false);
-  // 翼(左右, 上面と下面)
-  const y0 = .045;
-  for (const side of [1, -1]) for (const top of [1, -1]) sheet(34, 10, (s, c) => {
-    const l = lead(s), t = trail(s), ch = l - t, h = S.thick * (1 - .72 * s) * ch, k = Math.sqrt(c) * (1 - c) * 1.9 * (1 - .35 * c);
+  // 翼(左右, 上面と下面)。後ろの縁は羽の先が1枚ずつ並ぶので、羽の枚数(feathers)に合わせて波打つ
+  const y0 = .045, tips = s => { const u = s * S.feathers % 1; return (1 - Math.pow(Math.abs(2 * u - 1), 2.4)) * (s > .5 ? S.notch * (1 + 1.6 * (s - .5)) : S.notch * .55) * Math.min(1, (1 - s) * 14); };
+  for (const side of [1, -1]) for (const top of [1, -1]) sheet(S.feathers * 6, 10, (s, c) => {
+    const l = lead(s), t = trail(s) - tips(s) + S.notch * .5, ch = Math.max(.004, l - t), h = S.thick * (1 - .72 * s) * ch, k = Math.sqrt(c) * (1 - c) * 1.9 * (1 - .35 * c);
     return [l - ch * c, side * (y0 + (1 - y0) * s), S.camber * ch * 4 * c * (1 - c) * (1.1 - c * .5) + top * h * .5 * k + .02 * (1 - s)];
   }, (s, c) => [PART.wing, s, c, top], side * top > 0);
   // 尾
@@ -90,46 +90,55 @@ const FS = `#version 300 es
 precision highp float;
 in vec3 vN; in vec4 vI; in vec3 vP; in float vY; out vec4 o;
 uniform float uKind, uAlpha; uniform vec4 uHaze; uniform vec3 uSun;
-float line(float x){ float f=abs(fract(x)-.5), w=fwidth(x); return 1.-smoothstep(.0,.07+w,.5-f)*1.; }
+float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
+float grain(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 void main(){
   vec3 n=normalize(vN), a; float gloss=0., thin=0., s=vI.y, c=vI.z; bool top=vI.w>0.;
-  float feather=0.;
+  float feather=0., vane=0.;
   if(vI.x==1.){
-    float fw=fwidth(s*26.); float ln=smoothstep(.16+fw,.0,abs(fract(s*26.-c*(s>.45?3.4:.8))-.5))*smoothstep(.9,.3,fw);
-    feather=ln*smoothstep(.34,.55,c);
+    // 羽の重なり: 隣の羽との境は細い影、羽の中は先へ向かって少し明るい。小さく映るときは消える
+    float N=uKind<.5?25.:21., x=s*N, fw=fwidth(x), q=fract(x), clear=smoothstep(.75,.22,fw); float open=smoothstep(.30,.52,c);
+    feather=(smoothstep(.20+fw,.0,q)+smoothstep(1.-.10-fw,1.,q))*open*clear; vane=(q-.5)*open*clear;
+    // 前のほうを覆う短い羽(雨おおい羽)の並び
+    float cov=smoothstep(.06,.0,abs(c-.33-.03*sin(x*3.1416)))*(1.-open*.3)*clear; feather+=cov*.55;
     if(uKind<.5){ // かもめ
-      vec3 grey=vec3(.70,.765,.84), dark=vec3(.13,.15,.20), white=vec3(1.);
+      vec3 grey=vec3(.60,.645,.70), dark=vec3(.085,.09,.105), white=vec3(.97);
       float tip=smoothstep(.80,.86,s+c*.05), band=max(smoothstep(.80,.88,c)*(1.-smoothstep(.62,.8,s)), smoothstep(.10,.04,c)*(1.-smoothstep(.45,.8,s)));
       a=top?mix(grey,white,band):mix(white,vec3(.86,.90,.95),smoothstep(.35,.7,c)*smoothstep(.35,.6,s));
-      a=mix(a,top?dark:vec3(.34,.38,.45),tip); a=mix(a,white,smoothstep(.985,.995,s)*.8);
-      a*=1.-feather*.10; thin=smoothstep(.25,.6,c)*(1.-tip*.7);
+      a=mix(a,top?dark:vec3(.20,.21,.235),tip); a=mix(a,white,smoothstep(.985,.995,s)*.6);
+      a*=1.-feather*.12+vane*.08; thin=smoothstep(.25,.55,c)*(1.-tip*.85)*(1.-feather*.45);
     } else { // つばめ
-      vec3 blue=vec3(.045,.12,.27), brown=vec3(.10,.13,.20);
-      a=top?mix(blue,brown,smoothstep(.30,.5,c)*.8):mix(vec3(.86,.80,.73),vec3(.25,.29,.37),smoothstep(.26,.44,c+s*.12));
-      a*=1.-feather*.22; gloss=top?1.-smoothstep(.3,.6,c)*.6:0.; thin=smoothstep(.3,.6,c)*.5;
+      vec3 blue=vec3(.040,.065,.125), brown=vec3(.085,.085,.095);
+      a=top?mix(blue,brown,smoothstep(.30,.5,c)*.85):mix(vec3(.62,.55,.48),vec3(.155,.155,.17),smoothstep(.20,.40,c+s*.16));
+      a*=1.-feather*.26+vane*.14; gloss=top?(1.-smoothstep(.3,.6,c)*.7)*.45:0.; thin=smoothstep(.3,.6,c)*.32*(1.-feather*.4);
     }
   } else if(vI.x==2.){
-    if(uKind<.5){ a=vec3(1.); thin=.7; }
-    else { a=vec3(.05,.11,.24); a=mix(a,vec3(.95),smoothstep(.30,.36,s)*smoothstep(.50,.44,s)*smoothstep(.72,.5,c)*.85); gloss=top?.6:0.; }
+    float fw=fwidth(c*6.), ln=smoothstep(.22+fw,.0,abs(fract(c*6.)-.5))*smoothstep(.9,.3,fw)*smoothstep(.15,.5,s);
+    if(uKind<.5){ a=vec3(.97)*(1.-ln*.12); thin=.75*(1.-ln*.4); }
+    else { a=vec3(.05,.065,.11); a=mix(a,vec3(.88),smoothstep(.30,.36,s)*smoothstep(.50,.44,s)*smoothstep(.72,.5,c)*.8); a*=1.-ln*.2; gloss=top?.25:0.; }
   } else {
     float x=vP.x, up=vI.z; // up: 1=背, -1=腹
     if(uKind<.5){
-      a=vec3(1.); a=mix(a,vec3(.70,.765,.84),smoothstep(.30,.62,up)*smoothstep(.17,.10,x)*smoothstep(-.24,-.17,x));
-      a=mix(a,vec3(.98,.62,.16),smoothstep(.334,.341,x)); a=mix(a,vec3(.05),smoothstep(.0125,.0075,length(vec2(x-.303,vP.z-.026)))*step(.02,vY));
+      a=vec3(.97); a=mix(a,vec3(.60,.645,.70),smoothstep(.30,.62,up)*smoothstep(.17,.10,x)*smoothstep(-.24,-.17,x));
+      a=mix(a,vec3(.86,.58,.20),smoothstep(.334,.341,x)); a=mix(a,vec3(.05),smoothstep(.0125,.0075,length(vec2(x-.303,vP.z-.026)))*step(.02,vY));
     } else {
-      vec3 blue=vec3(.045,.12,.27), cream=vec3(.97,.93,.87), rust=vec3(.70,.23,.10);
+      vec3 blue=vec3(.040,.065,.125), cream=vec3(.86,.80,.72), rust=vec3(.40,.15,.075);
       float side=smoothstep(-.12,.12,up+.10-smoothstep(.12,.30,x)*.28);
       a=mix(cream,blue,side); a=mix(a,blue,smoothstep(.150,.165,x)*smoothstep(.205,.190,x)); a=mix(a,rust,(1.-side)*smoothstep(.195,.215,x));
-      a=mix(a,rust,smoothstep(.325,.335,x)*smoothstep(.0,.35,up)); a=mix(a,vec3(.07,.08,.10),smoothstep(.350,.356,x)); gloss=side*smoothstep(.36,.34,x);
+      a=mix(a,rust,smoothstep(.325,.335,x)*smoothstep(.0,.35,up)); a=mix(a,vec3(.07,.08,.10),smoothstep(.350,.356,x)); gloss=side*smoothstep(.36,.34,x)*.45;
       a=mix(a,vec3(.02),smoothstep(.014,.009,length(vec2(x-.316,vP.z-.014)))*step(.02,vY));
     }
   }
-  // 光: 太陽(白), 空(青), 下の雲の照り返し(白)。影の色は雲の絵の影と同じ水色にそろえる
-  float d=dot(n,uSun), lit=clamp((d+.25)/1.0,0.,1.), back=max(-d,0.)*thin;
-  float ao=vI.x==1.?mix(.72,1.,smoothstep(.0,.20,s)):1.;
-  vec3 shade=mix(vec3(.66,.79,.93),vec3(.50,.70,.93),clamp(n.y*.5+.5,0.,1.)), light=vec3(1.05,1.03,.99);
-  vec3 k=mix(shade*ao,light,clamp(lit*lit*(3.-2.*lit),0.,1.)); k=mix(k,vec3(1.02,.99,.92),back*.55);
-  vec3 col=a*k; vec3 h=normalize(uSun+vec3(0.,0.,1.)); col+=gloss*(pow(max(dot(n,h),0.),18.)*vec3(.34,.48,.70)+pow(1.-max(n.z,0.),3.)*vec3(.10,.20,.36));
+  // 光: 太陽(uSun の向き。多くは鳥の後ろ上)、空の青、下の雲の白。薄い羽は後ろからの光を通し、輪郭は細く光る
+  a*=.95+.10*grain(vI.x==1.?vec2(s*90.,c*26.):vP.xz*70.);
+  float d=dot(n,uSun), lit=smoothstep(-.10,.80,d), back=max(-d,0.)*thin, up=clamp(n.y*.5+.5,0.,1.);
+  float ao=vI.x==1.?mix(.62,1.,smoothstep(.0,.24,s)):mix(.86,1.,smoothstep(.02,.10,vY));
+  vec3 around=mix(vec3(.74,.77,.82),vec3(.44,.53,.67),up)*(vI.x==1.&&!top?.93:1.);
+  vec3 k=around*ao+vec3(.98,.95,.89)*lit*.62+vec3(1.04,1.00,.90)*back*.50;
+  vec3 col=a*k; float edge=pow(1.-clamp(n.z,0.,1.),3.), sun=clamp(dot(normalize(n.xy+1e-4),normalize(uSun.xy+1e-4)),0.,1.);
+  col+=edge*sun*max(-uSun.z,0.)*vec3(.62,.60,.55)*(.35+.65*dot(a,vec3(.33)));
+  vec3 h=normalize(uSun+vec3(0.,0.,1.)); col+=gloss*(pow(max(dot(n,h),0.),22.)*vec3(.26,.32,.42)+edge*vec3(.07,.10,.16));
+  col=col*(1.+col*.12)/(1.+col*.16);
   col=mix(col,uHaze.rgb,uHaze.a); o=vec4(clamp(col,0.,1.),1.)*uAlpha;
 }`;
 
@@ -184,12 +193,13 @@ const setup = () => {
     [3, 3, 4].forEach((n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, [0, 12, 24][i]); });
     return [kind, { vao, count: m.I.length, wrist: m.wrist, wx: m.wx }];
   }));
-  gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.uniform3f(U.uSun, ...norm([.42, .85, .24]));
+  gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
 };
-let W, H, hero, open = [], birds = [];
+let W, H, hero, sun, open = [], birds = [];
 const measure = () => {                                       // 画面と名前の大きさを測り、通り道を引く
   W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
   const k = Math.min(devicePixelRatio > 1 ? devicePixelRatio : 1.5, 2, Math.sqrt(3e6 / (W * H))); const cw = Math.round(W * k), ch = Math.round(H * k); if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; gl.viewport(0, 0, cw, ch); }
+  const g = document.querySelector('.sun')?.getBoundingClientRect(); sun = g ? [g.left + g.width / 2, g.top + g.height / 2 + scrollY] : [W * .7, 200];   // 最初の画面の太陽の位置
   const h1 = document.querySelector('h1'), t = document.createRange(); t.selectNodeContents(h1);
   const r = h1.getBoundingClientRect(), y = scrollY; hero = document.querySelector('header').offsetHeight;
   const b = { top: r.top + y, bottom: r.bottom + y, right: t.getBoundingClientRect().right, hero }, s = Math.min(1, .5 + W / 2100);
@@ -217,7 +227,9 @@ const draw = dt => {
     const sway = .05 * Math.sin(o.clock * 1.1 + i * 2), up0 = [sway, Math.cos(f.tilt * rad), Math.sin(f.tilt * rad)], lift = norm(up0.map((u, j) => u + bend[j] * h.bank)), left = norm(cross(lift, go)), up = cross(go, left);
     const m = mesh[f.kind]; if (vao !== m) { gl.bindVertexArray(m.vao); gl.uniform2f(U.uWrist, m.wrist, m.wx); gl.uniform1f(U.uKind, f.kind === 'gull' ? 0 : 1); vao = m; }
     gl.uniformMatrix3fv(U.uR, false, [...go, ...left, ...up]); gl.uniform4f(U.uAt, p[0] / W * 2 - 1, 1 - y / H * 2, size / W, size / H);
-    gl.uniform4f(U.uWing, ...pose(f.kind, o.th, a)); gl.uniform4f(U.uHaze, .42, .67, .94, f.haze || 0); gl.uniform1f(U.uDeep, clamp(p[2] / 1400, -.9, .9)); gl.uniform1f(U.uAlpha, alpha);
+    gl.uniform4f(U.uWing, ...pose(f.kind, o.th, a)); gl.uniform4f(U.uHaze, .52, .70, .90, (f.haze || .03) + Math.max(0, -p[2]) / 2600);
+    // 太陽は鳥の向こう側にあるので、光は後ろ上から、太陽のある側へ寄って当たる
+    gl.uniform3f(U.uSun, ...norm(f.on === 'hero' ? [clamp((sun[0] - p[0]) / 420, -1, 1), .85 + clamp((p[1] - sun[1]) / 420, -.6, .6), -.62] : [-.5, .85, -.5])); gl.uniform1f(U.uDeep, clamp(p[2] / 1400, -.9, .9)); gl.uniform1f(U.uAlpha, alpha);
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
   }
 };
