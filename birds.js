@@ -290,12 +290,12 @@ const draw = dt => {
   }
 };
 const still = matchMedia('(prefers-reduced-motion:reduce)'); let last = 0, wait = 0;
-const inSky = () => scrollY < hero || open.some(([a, z]) => z > scrollY && a < scrollY + H);   // 空が見えていない間は止まり、スクロールで再開する
+const inSky = () => document.documentElement.dataset.sky !== 'night' && (scrollY < hero || open.some(([a, z]) => z > scrollY && a < scrollY + H));   // 空が見えていない間と夜(night.js)は止まり、スクロールで再開する
 const tick = now => { wait = 0; if (gl.isContextLost()) return; if (!inSky()) return; draw(still.matches ? 0 : Math.min(.05, (now - last) / 1000)); last = now; if (!still.matches) next(); };
 const next = () => { wait ||= requestAnimationFrame(tick); };
 setup(); measure(); next();
 let lastW = 0, lastH = 0; const resize = () => { if (canvas.clientWidth === lastW && canvas.clientHeight === lastH) return; lastW = canvas.clientWidth; lastH = canvas.clientHeight; measure(); next(); };
-addEventListener('resize', resize); addEventListener('scroll', next, { passive: true }); still.addEventListener('change', next);
+document.addEventListener('sky', () => { measure(); next(); }); addEventListener('resize', resize); addEventListener('scroll', next, { passive: true }); still.addEventListener('change', next);
 document.fonts?.ready.then(() => { measure(); next(); });
 new ResizeObserver(() => { measure(); next(); }).observe(document.body);
 canvas.addEventListener('webglcontextlost', e => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => { setup(); measure(); next(); });

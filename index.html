@@ -57,17 +57,17 @@
 <style>
 /* 色の役割: 青=押せるもの、紺=見出しと要点、白=読む場所。空の色は空の絵だけに使う
    文字の大きさは --t1〜--t5 の5段だけ。太さは 本文400、要点700、見出し800。余白は8の倍数を基本にする */
-:root{color-scheme:light;--ink:#2b3f55;--deep:#0b2545;--mute:#4f647a;--link:#0062c4;--line:#dce5ed;
+:root{color-scheme:light;--ink:#2b3f55;--deep:#0b2545;--mute:#4f647a;--link:#0062c4;--rule:rgb(0 98 196/.35);--button:#0062c4;--line:#dce5ed;--page:#fff;
 --t1:14px;--t2:16px;--t3:18px;--t4:22px;--t5:28px;
 --gut:clamp(20px,5vw,64px);--edge:max(var(--gut),calc(50% - 560px));--hero:clamp(440px,56vh,620px);--s:1;--rift:calc(288px*var(--s));
 --top:url(img/cloud-bank.webp);--low:url(img/cloud-base.webp);
 --haze:linear-gradient(rgb(207 228 244/0) 12%,rgb(207 228 244/.22) 40%,rgb(207 228 244/.62) 66%,rgb(207 228 244/.85) 84%)} /* 遠くほど白くかすむ空気 */
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;background:#4fb0f3}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:24px;background:#4fb0f3} /* 横にはみ出す飾りは html と body で切る。章に overflow を付けると、Safariの系統で文章が消えることがある */
 body{position:relative;margin:0;overflow-x:clip;color:var(--ink);font:var(--t2)/1.7 "LINE Seed JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Noto Sans JP",sans-serif;letter-spacing:.02em;line-break:strict;overflow-wrap:anywhere;text-autospace:normal}
 p,ul{margin:0;padding:0}
 b,h2{color:var(--deep);font-weight:700}
-a{color:var(--link);text-decoration:underline 1px rgb(0 98 196/.35);text-underline-offset:.3em}
+a{color:var(--link);text-decoration:underline 1px var(--rule);text-underline-offset:.3em}
 a b{color:inherit}
 a:hover{text-decoration:underline 2px currentColor}
 a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:4px}
@@ -78,7 +78,7 @@ h1{margin:0;color:#fff;font-size:clamp(56px,10vw,112px);font-weight:800;line-hei
 h1 span{display:block;width:fit-content;margin:.5em 0 0 .1em;font-size:clamp(22px,2.1vw,28px);font-weight:700;line-height:1.3;letter-spacing:.05em}
 
 /* 本文は雲の上。章のまとまりごとに雲が切れて空が見える。雲の絵は本文の白の裏へ9px差し込み、境目を見せない */
-section{position:relative;padding:56px var(--edge);background:#fff}
+section{position:relative;padding:56px var(--edge);background:var(--page)}
 h2{margin:0;font-size:var(--t5);font-weight:800;line-height:1.3;font-feature-settings:"palt";letter-spacing:.03em;word-break:auto-phrase}
 #papers,#internships,#activities{margin-top:var(--rift);padding-top:32px}
 #awards,#talks,#education,#licenses{margin-top:-1px} /* 章の境目に空が細く透けるのを防ぐ */
@@ -89,7 +89,7 @@ h2{margin:0;font-size:var(--t5);font-weight:800;line-height:1.3;font-feature-set
 #internships::before,#talks::after{background-position-x:calc(-1080px*var(--s))}
 #activities::before,#licenses::after{background-position-x:calc(-300px*var(--s))}
 
-#about{padding-top:24px;overflow-x:clip}
+#about{padding-top:24px}
 .icon{position:relative;z-index:1;display:block;width:min(264px,100%)}
 .icon>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:8px solid #fff;border-radius:42%;box-shadow:0 14px 34px rgb(8 50 110/.24)}
 .profile div{max-width:41em;font-size:var(--t3);line-height:1.8}
@@ -98,7 +98,7 @@ h2{margin:0;font-size:var(--t5);font-weight:800;line-height:1.3;font-feature-set
 [lang=ja] .profile p span{display:inline-block} /* 短い文は、行に入りきらなければ文ごと次の行へ送る */
 .contact{display:flex;flex-wrap:wrap;gap:16px clamp(20px,3vw,40px);margin-top:32px;list-style:none}
 .contact a{display:flex;align-items:center;gap:12px;line-height:1.5;text-decoration:none}
-.contact svg{flex:none;overflow:visible;width:48px;height:48px;padding:13px;border-radius:50%;background:var(--link);fill:#fff}
+.contact svg{flex:none;overflow:visible;width:48px;height:48px;padding:13px;border-radius:50%;background:var(--button);fill:#fff}
 .contact b{display:block;font-size:var(--t1)}
 .contact a b{color:var(--deep)}
 .contact p{letter-spacing:0;font-variant-ligatures:none}
@@ -115,7 +115,7 @@ h2+*{margin-top:24px}
 #internships p:nth-child(2){word-break:keep-all;text-wrap:balance}
 
 /* ロゴ: 台紙は付けない。画像の余白(--x --y)を除き、見た目の大きさ(--z)をそろえる */
-.logo{--u:calc(1px*var(--z)*var(--k,1));align-self:end;justify-self:start;display:block;width:calc(600*var(--u));max-width:none;height:auto;margin:calc(var(--y)*-1*var(--u)) calc((var(--x) + var(--w) - 600)*var(--u)) calc((var(--y) + var(--h) - 300)*var(--u)) calc(var(--x)*-1*var(--u));pointer-events:none}
+.logo{--u:calc(1px*var(--z)*var(--k,1));align-self:end;justify-self:start;display:block;width:calc(600*var(--u));max-width:none;height:auto;margin:calc(var(--y)*-1*var(--u) + var(--pad,0px)) calc((var(--x) + var(--w) - 600)*var(--u) + var(--pad,0px)) calc((var(--y) + var(--h) - 300)*var(--u) + var(--pad,0px)) calc(var(--x)*-1*var(--u) + var(--pad,0px));pointer-events:none}
 [src*="science-tokyo"]{--z:.331;--x:137;--y:72;--w:326;--h:155}
 [src*="ssii"]{--z:.348;--x:201;--y:57;--w:198;--h:186}
 [src*="toshiba"]{--z:.394;--x:98;--y:117;--w:403;--h:65}
@@ -193,13 +193,39 @@ h2+*{margin-top:24px}
 @media(prefers-reduced-motion:no-preference){.icon{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}}
 @media(prefers-reduced-motion:reduce){.spin img,.crawl{animation:none}}
 
+/* 夜(night.js)。英語に切り替えると、日本の昼と同じときのイギリスの夜になる。色の役割は昼と同じで、明暗だけを入れ替える */
+@media screen{
+:root[data-sky=night]{color-scheme:dark;--ink:#c8d3e3;--deep:#f2f6fc;--mute:#97a7bf;--link:#93c0ff;--rule:rgb(147 192 255/.4);--button:#2a62b4;--line:#25344e;--page:#0d1524;
+--top:url(img/night/cloud-bank.webp);--low:url(img/night/cloud-base.webp);--haze:linear-gradient(rgb(62 78 110/0) 8%,rgb(62 78 110/.16) 36%,rgb(58 73 103/.42) 62%,rgb(50 64 92/.6) 84%)}
+[data-sky=night],[data-sky=night] .sky{background:#1a2438}
+[data-sky=night] .sky{background:linear-gradient(#131b2b,#1c273c 45%,#202c43)}
+[data-sky=night] .sky[data-stars=picture]{background:var(--picture) 50% 0/cover}
+[data-sky=night] .scene{background:radial-gradient(44% 26% at 53% 80%,rgb(255 178 106/.15),transparent),linear-gradient(transparent 40%,rgb(70 86 120/.20) 66%,rgb(74 88 118/.34) 80%)}
+.stars,.glint{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+[data-sky=night] [data-stars=drawn]>:is(.stars,.glint){visibility:visible}
+.moonlit,[data-sky=night] :is(.cirrus,.shape),[data-sky=night] .tower>:not(.moonlit){display:none}
+[data-sky=night] .tower>.moonlit{display:block}
+[data-sky=night] .birds{visibility:hidden}
+[data-sky=night] h1{text-shadow:0 2px 18px rgb(6 11 22/.55)}
+[data-sky=night] .icon>img{border-color:#e3eaf4;box-shadow:0 16px 40px rgb(0 0 0/.45)}
+[data-sky=night] :is(.deco,.sleigh){filter:brightness(.8) saturate(.88)}
+[data-sky=night] .contact a:hover svg{background:#3f7ad0}
+[data-sky=night] .figure{border-color:transparent;background:#e9eef5}
+[data-sky=night] .logo{--pad:11px;background:#e2e8f1;clip-path:inset(calc(var(--y)*var(--u) - var(--pad)) calc((600 - var(--x) - var(--w))*var(--u) - var(--pad)) calc((300 - var(--y) - var(--h))*var(--u) - var(--pad)) calc(var(--x)*var(--u) - var(--pad)) round 10px)} /* 紺や黒のロゴが暗い地に沈まないように、明るい台紙を敷く */
+[data-sky=night] #lang{background:#e3eaf4}
+[data-sky=night] #lang [aria-pressed=false]{background:#18243a}
+[data-sky=night] #lang [aria-pressed=true]{color:#18243a}
+}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:1.1s}
+
 /* 日本語と英語の切り替え。後ろを鳥が通っても読めるように、空と同じ青で塗る */
 #lang{position:absolute;z-index:1;top:20px;right:var(--edge);display:flex;padding:2px;border-radius:22px;background:#fff}
 #lang button{height:40px;margin:0;padding:0 16px;border:0;border-radius:20px 0 0 20px;background:#2359a8;color:#fff;font:inherit;font-size:var(--t1);font-weight:700;cursor:pointer}
 #lang button+button{border-radius:0 20px 20px 0}
 #lang [aria-pressed=false]:hover{text-decoration:underline 2px;text-underline-offset:.3em}
 #lang [aria-pressed=true]{background:none;color:#2359a8;cursor:default}
-[lang=en] h2{letter-spacing:0}
+[lang=en] h2{font-size:27px;letter-spacing:-.01em} /* 長い単語(Extracurricular)が見出しの列に収まるように */
 #lang button:focus-visible{outline-color:currentColor;outline-offset:-6px;border-radius:20px}
 
 @supports not (word-break:auto-phrase){.profile p,.row:not(.profile) p,.talks p,#licenses p{word-break:keep-all;text-wrap:wrap}} /* 改行してよい所は下のスクリプトが示す */
@@ -225,6 +251,7 @@ h2+*,#education h2+.row,.row:nth-of-type(2){margin-top:0}
 .icon{grid-column:2;align-self:start;width:264px;margin:-148px 0 0}
 .profile div{grid-area:1/1}
 #education .row{grid-template-columns:172px minmax(0,1fr)}
+[data-sky=night] #education .row{grid-template-columns:196px minmax(0,1fr)}
 }
 @media(min-width:1100px){
 .talks li>div{display:grid;grid-template-columns:minmax(0,1fr) 232px;column-gap:32px;align-items:baseline}
@@ -629,6 +656,7 @@ const show = lang => {
   document.title = lang === 'en' ? 'Mizuki Kojima' : title;
   for (const [node, ja, en] of words) node.nodeValue = lang === 'en' ? en : ja;
   for (const button of bar.children) button.setAttribute('aria-pressed', button.value === lang);
+  document.dispatchEvent(new CustomEvent('lang', { detail: lang }));   // 英語のときは夜空にする(night.js)
 };
 bar.addEventListener('click', e => { if (e.target.value) show(e.target.value); });
 show('ja');
@@ -639,5 +667,6 @@ document.querySelector('header').before(bar);
 
 <script src="birds.js"></script>
 <script src="season.js"></script>
+<script src="night.js"></script>
 </body>
 </html>
